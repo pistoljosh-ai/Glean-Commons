@@ -1,0 +1,25 @@
+{
+  "id": "commons-site",
+  "name": "Glean Commons public site",
+  "type": "tool",
+  "path": "site/",
+  "status": "active",
+  "maintainers": [
+    "Timmy Gack"
+  ],
+  "parents": [
+    "glean-commons-repo",
+    "commons-catalog",
+    "commons-dashboard"
+  ],
+  "entry_hash": null,
+  "tags": [
+    "site",
+    "website",
+    "pages",
+    "catalog",
+    "ledger",
+    "front-door",
+    "agents"
+  ]
+}

@@ -1,0 +1,50 @@
+name: Publish site
+
+# Build the public commons site from the repo and deploy it to GitHub Pages.
+# Nothing generated is committed: the site is rebuilt from commons.json, the
+# catalog, the ledger and every cells/*/tools.json on each push to main, so a
+# merged cell is on the site the moment the fold finishes.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Rebuild catalog and dashboard, then the site
+        run: |
+          python3 scripts/build_catalog.py
+          python3 scripts/build_dashboard.py
+          python3 scripts/build_site.py --base-url "${{ steps.pages.outputs.base_url }}"
+      - name: Verify the chain the site reports
+        run: python3 ledger/verify.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
