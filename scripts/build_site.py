@@ -817,6 +817,17 @@ def page_vision(d: dict) -> None:
         return
     text = src.read_text(encoding="utf-8")
     rendered, toc = markdown(text)
+    # The whitepaper links to its neighbours in whitepaper/ (the .docx, the diagrams).
+    # Those are repo paths, not site paths: point them at the repo so none of them dangles.
+    import re as _re
+
+    def _repo_link(m: "_re.Match[str]") -> str:
+        target = m.group(1)
+        if target.startswith(("http://", "https://", "mailto:", "#")):
+            return m.group(0)
+        return f'href="{REPO}/blob/main/whitepaper/{target}"'
+
+    rendered = _re.sub(r'href="([^"]+)"', _repo_link, rendered)
     nav = "".join(
         f'<li style="margin-left:{(level - 2) * 1}rem"><a href="#{e(sid)}">{e(title)}</a></li>'
         for level, title, sid in toc
