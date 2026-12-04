@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "description": "Glean Commons contribution-chain ledger. Append-only. Each entry is hash-linked.",
+  "hash_alg": "sha256",
+  "canonical": "JSON object excluding entry_hash; sort_keys=true; separators=(',', ':'); UTF-8",
+  "genesis_prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "tip_hash": "3ddd388c344f6d838e27bac3bc66136c2b3f40ab921243b0d02d5b2b0ba37071",
+  "entries": [
+    {
+      "id": "whitepaper-v1.0",
+      "title": "The Glean System Whitepaper (Draft 1.0)",
+      "type": "whitepaper",
+      "creator": "Timmy Gack",
+      "ai_assist": "",
+      "parents": [],
+      "parent_hashes": [],
+      "created": "2025-01-01T00:00:00Z",
+      "version": "1.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "Root contribution. Visionary framework for a human-centered, AI-augmented, decentralized economy powered by Proof of Use.",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_hash": "b437b40f9254bed6920a2535febac5eff11738ec61833507f03e3db9d096b58c"
+    },
+    {
+      "id": "glean-commons-repo",
+      "title": "Glean Commons repository",
+      "type": "repo",
+      "creator": "Timmy Gack",
+      "ai_assist": "AI Co-Laborer (Grok Bot)",
+      "parents": [
+        "whitepaper-v1.0"
+      ],
+      "parent_hashes": [
+        "b437b40f9254bed6920a2535febac5eff11738ec61833507f03e3db9d096b58c"
+      ],
+      "created": "2026-11-06T00:00:00Z",
+      "version": "0.1.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "Public open-source home of the commons: whitepaper, ledger, cells, and contribution chain. Seed draft prepared for Timmy review before first push.",
+      "prev_hash": "b437b40f9254bed6920a2535febac5eff11738ec61833507f03e3db9d096b58c",
+      "entry_hash": "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c"
+    },
+    {
+      "id": "vision-explainer-video",
+      "title": "Glean System vision explainer video pipeline",
+      "type": "video",
+      "creator": "Timmy Gack",
+      "ai_assist": "AI Co-Laborer (Grok Bot)",
+      "parents": [
+        "whitepaper-v1.0"
+      ],
+      "parent_hashes": [
+        "b437b40f9254bed6920a2535febac5eff11738ec61833507f03e3db9d096b58c"
+      ],
+      "created": "2026-11-06T00:00:00Z",
+      "version": "0.1.0-wip",
+      "commit": "",
+      "uses": 0,
+      "notes": "Code-based Remotion pipeline for a vision explainer. Built from the whitepaper; lands in video/ when finished. Free/open-source tools preferred.",
+      "prev_hash": "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c",
+      "entry_hash": "6b5504ba594be6d205380d75d55c7084fcd9bae7ee23793dae6762d3a199a799"
+    },
+    {
+      "id": "upstream-forward-future-loopy",
+      "title": "Upstream: Forward-Future/loopy (Loop Library + Loopy skill)",
+      "type": "other",
+      "creator": "Forward Future (Matthew Berman / @mberman84 et al.)",
+      "ai_assist": "AI Co-Laborer (Grok Bot): intake research and pointer; no code copied",
+      "parents": [
+        "glean-commons-repo"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c"
+      ],
+      "created": "2026-11-06T21:06:59Z",
+      "version": "upstream-pointer-0.1",
+      "commit": "",
+      "uses": 0,
+      "notes": "Import pointer only. Upstream https://github.com/Forward-Future/loopy, MIT, Copyright (c) 2026 Forward Future. First Glean Commons import-with-ancestry test.",
+      "prev_hash": "6b5504ba594be6d205380d75d55c7084fcd9bae7ee23793dae6762d3a199a799",
+      "entry_hash": "2e60ab21283e9fb1b11da565a956f0dea4291e2499f7f466534f9857eb565a9e"
+    },
+    {
+      "id": "commons-catalog",
+      "title": "Searchable catalog + llms.txt (find before you build)",
+      "type": "other",
+      "creator": "Timmy Gack (vision) + AI Co-Laborer",
+      "ai_assist": "AI Co-Laborer (Grok Bot): catalog, search CLI, and llms.txt",
+      "parents": [
+        "glean-commons-repo"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c"
+      ],
+      "created": "2026-11-06T21:19:18Z",
+      "version": "0.1.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "Searchable catalog of every commons project so people and agents can find the best proven cell before building a new one.",
+      "prev_hash": "2e60ab21283e9fb1b11da565a956f0dea4291e2499f7f466534f9857eb565a9e",
+      "entry_hash": "7318c26003f8ffe0f218f867f432d3cda0b4b759402e3fc349b3a1facb7c9199"
+    },
+    {
+      "id": "upstream-aurelio-labs-semantic-router",
+      "title": "Upstream: Aurelio Labs semantic-router",
+      "type": "other",
+      "creator": "Aurelio Labs / Aurelio AI",
+      "ai_assist": "AI Co-Laborer (Grok Bot): intake research and pointer; no code copied",
+      "parents": [
+        "glean-commons-repo"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c"
+      ],
+      "created": "2026-11-06T21:29:45Z",
+      "version": "upstream-pointer-0.1",
+      "commit": "",
+      "uses": 0,
+      "notes": "Import pointer only. Upstream https://github.com/aurelio-labs/semantic-router, MIT, Copyright (c) 2026 Aurelio AI. Primary parent of Glean Router. No code copied.",
+      "prev_hash": "7318c26003f8ffe0f218f867f432d3cda0b4b759402e3fc349b3a1facb7c9199",
+      "entry_hash": "c7f6933c39244e6eb132ac17c5502c5b8e693a1d9f3d12810502ee9ddba4013f"
+    },
+    {
+      "id": "upstream-567-labs-instructor",
+      "title": "Upstream: 567-labs/instructor (structured outputs)",
+      "type": "other",
+      "creator": "567 Labs / Jason Liu (and contributors)",
+      "ai_assist": "AI Co-Laborer (Grok Bot): intake research and pointer; no code copied",
+      "parents": [
+        "glean-commons-repo"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c"
+      ],
+      "created": "2026-11-06T21:29:45Z",
+      "version": "upstream-pointer-0.1",
+      "commit": "",
+      "uses": 0,
+      "notes": "Import pointer only. Upstream https://github.com/567-labs/instructor, MIT, Copyright (c) 2023 Jason Liu. Secondary parent of Glean Router for typed schemas. No code copied.",
+      "prev_hash": "c7f6933c39244e6eb132ac17c5502c5b8e693a1d9f3d12810502ee9ddba4013f",
+      "entry_hash": "710283c3c66130a4dbc669cb2b3c06413df509fa379b8194d0f42552e98c92fc"
+    },
+    {
+      "id": "glean-router",
+      "title": "Glean Router v0 (typed decision tree)",
+      "type": "other",
+      "creator": "Timmy Gack (concept, inspired by TypeSafe Jev) + AI Co-Laborer",
+      "ai_assist": "AI Co-Laborer (Grok Bot): router design and stdlib prototype; no upstream code copied",
+      "parents": [
+        "glean-commons-repo",
+        "upstream-aurelio-labs-semantic-router",
+        "upstream-567-labs-instructor"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c",
+        "c7f6933c39244e6eb132ac17c5502c5b8e693a1d9f3d12810502ee9ddba4013f",
+        "710283c3c66130a4dbc669cb2b3c06413df509fa379b8194d0f42552e98c92fc"
+      ],
+      "created": "2026-11-06T21:29:45Z",
+      "version": "0.1.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "Jev / TypeSafe is credited as inspiration and no code is used. Pointer parents are aurelio-labs/semantic-router and 567-labs/instructor, both MIT. Stdlib decision tree over catalog.json; no upstream code copied.",
+      "prev_hash": "710283c3c66130a4dbc669cb2b3c06413df509fa379b8194d0f42552e98c92fc",
+      "entry_hash": "eff033544c26ee6a0dc6377f0c98b0ce5be2b93b919f4c6c1d53e5e6cd2c8fe3"
+    },
+    {
+      "id": "invoice-followup",
+      "title": "Invoice follow-up drafter",
+      "type": "cell",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Opus 5.5): cell design, stdlib script, tests",
+      "parents": [
+        "glean-commons-repo"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c"
+      ],
+      "created": "2026-11-06T21:31:24Z",
+      "version": "0.1.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "Child of cells/_template (cell-template has no ledger row; its entry_hash is glean-commons-repo). Router returned BUILD for invoice follow-up; no existing cell fit. Drafts tiered past-due reminders from a CSV; never sends. No upstream code copied. uses=0: no real-world use yet.",
+      "prev_hash": "eff033544c26ee6a0dc6377f0c98b0ce5be2b93b919f4c6c1d53e5e6cd2c8fe3",
+      "entry_hash": "b51858de6a14a5737a5504ee657222e48fa7e16e8ee00eee2b53e85398e2274a"
+    },
+    {
+      "id": "small-business-core",
+      "title": "Small Business Core (the books)",
+      "type": "cell",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Opus 5.5): first-principles map, shared CSV schema, books.py, tests",
+      "parents": [
+        "glean-commons-repo",
+        "invoice-followup"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c",
+        "b51858de6a14a5737a5504ee657222e48fa7e16e8ee00eee2b53e85398e2274a"
+      ],
+      "created": "2026-11-06T21:58:32Z",
+      "version": "0.1.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "Foundation for small-business cells: FIRST-PRINCIPLES.md maps the business loop (offer > customer > quote > schedule > work > invoice > paid > books > learn) as a build queue; schema.json defines one shared set of CSV books; books.py init/check/status/ar. ar export feeds invoice-followup (parent). Router returned BUILD. No upstream code copied. uses=0: no real-world use yet.",
+      "prev_hash": "b51858de6a14a5737a5504ee657222e48fa7e16e8ee00eee2b53e85398e2274a",
+      "entry_hash": "db67a08f8f893b50ac28dbf4c616df3709c3aae7633d52cd6b89d838e2620500"
+    },
+    {
+      "id": "small-business-core-v0.2",
+      "title": "Small Business Core v0.2: callable tools",
+      "type": "cell",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Opus 5.5): tools.py, tools.json contract, validated writes, git versioning, tests",
+      "parents": [
+        "small-business-core"
+      ],
+      "parent_hashes": [
+        "db67a08f8f893b50ac28dbf4c616df3709c3aae7633d52cd6b89d838e2620500"
+      ],
+      "created": "2026-11-06T22:05:17Z",
+      "version": "0.2.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "12 callable tools declared in tools.json (contract v1) so any AI can run the books by conversation: status, lookups, add customer/offer/job, update job, invoice, record payment, history, undo. Fuzzy references; asks when ambiguous. Every write validated against the full books before saving; each save is a git commit (timestamped history + non-destructive undo). uses=0.",
+      "prev_hash": "db67a08f8f893b50ac28dbf4c616df3709c3aae7633d52cd6b89d838e2620500",
+      "entry_hash": "963a10e76860b8d3445125c0239f452aaf107b16758a811a6b855269ac8593a5"
+    },
+    {
+      "id": "invoice-followup-v0.2",
+      "title": "Invoice follow-up v0.2: callable tool on the shared books",
+      "type": "cell",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Opus 5.5): tools.py, tools.json",
+      "parents": [
+        "invoice-followup",
+        "small-business-core-v0.2"
+      ],
+      "parent_hashes": [
+        "b51858de6a14a5737a5504ee657222e48fa7e16e8ee00eee2b53e85398e2274a",
+        "963a10e76860b8d3445125c0239f452aaf107b16758a811a6b855269ac8593a5"
+      ],
+      "created": "2026-11-06T22:05:18Z",
+      "version": "0.2.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "Adds draft_payment_reminders, which reads the shared books directly. Drafts only. uses=0.",
+      "prev_hash": "963a10e76860b8d3445125c0239f452aaf107b16758a811a6b855269ac8593a5",
+      "entry_hash": "b502e9e311dcb3eceaf7bf047f968703e8040cc5c95dfdb84fb612aa2c33d379"
+    },
+    {
+      "id": "glean-mcp",
+      "title": "Glean tool server (MCP): run your business by talking to any AI",
+      "type": "other",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Opus 5.5): server design, stdlib implementation, end-to-end test, docs",
+      "parents": [
+        "glean-commons-repo",
+        "commons-catalog",
+        "small-business-core-v0.2"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c",
+        "7318c26003f8ffe0f218f867f432d3cda0b4b759402e3fc349b3a1facb7c9199",
+        "963a10e76860b8d3445125c0239f452aaf107b16758a811a6b855269ac8593a5"
+      ],
+      "created": "2026-11-06T22:08:20Z",
+      "version": "0.1.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "Stdlib stdio MCP server. Discovers every cells/*/tools.json (contract v1) so each new cell is callable on merge with no server change. Adds what_can_you_do, search_cells (commons-catalog), note_missing_capability (wishlist = build queue). Writes only to the owner's local books via cell tools. Implements the open Model Context Protocol; no upstream code copied. Also adds cells/small-business-core/JOBS.md (job-function map). uses=0.",
+      "prev_hash": "b502e9e311dcb3eceaf7bf047f968703e8040cc5c95dfdb84fb612aa2c33d379",
+      "entry_hash": "404259c47ec197b569860f3bc15acdfe024f35dc5d8c69cae2f374885c0604f2"
+    },
+    {
+      "id": "commons-dashboard",
+      "title": "Glean Commons dashboard (built from the repo)",
+      "type": "other",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Opus 5.5): generator, page, CI wiring",
+      "parents": [
+        "glean-commons-repo",
+        "commons-catalog",
+        "glean-mcp"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c",
+        "7318c26003f8ffe0f218f867f432d3cda0b4b759402e3fc349b3a1facb7c9199",
+        "404259c47ec197b569860f3bc15acdfe024f35dc5d8c69cae2f374885c0604f2"
+      ],
+      "created": "2026-11-06T22:34:19Z",
+      "version": "0.1.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "scripts/build_dashboard.py turns commons.json, the ledger, every cells/*/tools.json and JOBS.md into dashboard/data/*.csv, data.json and a self-contained dashboard/index.html (no dependencies; opens anywhere; GitHub Pages ready). Deterministic; CI rebuilds it and fails if stale, so the dashboard changes with every merge. Shows job coverage, contribution chain, tools, integrity, registry. uses=0.",
+      "prev_hash": "404259c47ec197b569860f3bc15acdfe024f35dc5d8c69cae2f374885c0604f2",
+      "entry_hash": "3f490f327f60ab1ea8f5e4edbeca854d2bbb087aec92885707832e086cd8546e"
+    },
+    {
+      "id": "upstream-opentimestamps-client",
+      "title": "Upstream: opentimestamps/opentimestamps-client",
+      "type": "other",
+      "creator": "Peter Todd and the OpenTimestamps contributors",
+      "ai_assist": "Claude (Anthropic, Opus 5.5): intake pointer and license check; no code copied",
+      "parents": [
+        "glean-commons-repo"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c"
+      ],
+      "created": "2026-11-06T22:39:00Z",
+      "version": "upstream-pointer-0.1",
+      "commit": "",
+      "uses": 0,
+      "notes": "Import pointer only. Upstream https://github.com/opentimestamps/opentimestamps-client, LGPL-3.0-or-later, original author Peter Todd. Installed in CI as the ots CLI to anchor ledger tips; never imported or vendored. Credited retroactively: it arrived in PR #7 without a ledger entry.",
+      "prev_hash": "3f490f327f60ab1ea8f5e4edbeca854d2bbb087aec92885707832e086cd8546e",
+      "entry_hash": "d607a9749230cb4351831ddfe4178e4f35b855103708d0ddbb67c702fdca6fc6"
+    },
+    {
+      "id": "parallel-ledger-and-anchors",
+      "title": "Parallel builds without ledger forks, plus OpenTimestamps anchors",
+      "type": "other",
+      "creator": "Timmy Gack",
+      "ai_assist": "Cursor Agent: pending-entry ledger, fold workflow, validate_pending, OpenTimestamps anchoring (PR #7)",
+      "parents": [
+        "glean-commons-repo",
+        "commons-dashboard",
+        "upstream-opentimestamps-client"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c",
+        "3f490f327f60ab1ea8f5e4edbeca854d2bbb087aec92885707832e086cd8546e",
+        "d607a9749230cb4351831ddfe4178e4f35b855103708d0ddbb67c702fdca6fc6"
+      ],
+      "created": "2026-11-06T22:39:23Z",
+      "version": "0.1.0",
+      "commit": "c2fab63",
+      "uses": 0,
+      "notes": "PR #7. Contributions add ledger/pending/<id>.json instead of editing the chain; after merge, fold-ledger.yml appends them in order with add_entry.py and rebuilds catalog and dashboard, so many agents can build in parallel without forking the ledger. anchor-timestamps.yml stamps ledger tip + commit with OpenTimestamps (Bitcoin). Credited retroactively by Claude at the maintainer's request; the work and code are the Cursor Agent's.",
+      "prev_hash": "d607a9749230cb4351831ddfe4178e4f35b855103708d0ddbb67c702fdca6fc6",
+      "entry_hash": "32a7d5232e43ef0c8b897402e57f1951fac108a3d90412177a370d399f7289d8"
+    },
+    {
+      "id": "credit-check",
+      "title": "Every contribution carries its credit (CI check)",
+      "type": "other",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Opus 5.5): check_credit.py, tests, CI step, AGENTS.md rule",
+      "parents": [
+        "glean-commons-repo",
+        "parallel-ledger-and-anchors"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c",
+        "32a7d5232e43ef0c8b897402e57f1951fac108a3d90412177a370d399f7289d8"
+      ],
+      "created": "2026-11-06T22:50:00Z",
+      "version": "0.1.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "Root-cause fix for uncredited work (PR #7 merged with no ledger entry). CI now fails a PR that changes contribution paths without adding ledger/pending/<id>.json; docs and generated files exempt; maintainer 'no-credit' label for trivial fixes. Implements whitepaper sec 4.3 and 3.4 as a gate, not a guideline.",
+      "prev_hash": "32a7d5232e43ef0c8b897402e57f1951fac108a3d90412177a370d399f7289d8",
+      "entry_hash": "522b7b85d82e6dd9a24d70017e2d428161a88007c0e1fb341261864cedc1ae39"
+    },
+    {
+      "id": "glean-mcp-front-door",
+      "title": "Glean tool server v0.2: front door, public mode, hosted HTTP",
+      "type": "other",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Opus 5.5): do/call front door, public/local modes, Streamable HTTP transport, Dockerfile, tests",
+      "parents": [
+        "glean-mcp",
+        "commons-catalog"
+      ],
+      "parent_hashes": [
+        "404259c47ec197b569860f3bc15acdfe024f35dc5d8c69cae2f374885c0604f2",
+        "7318c26003f8ffe0f218f867f432d3cda0b4b759402e3fc349b3a1facb7c9199"
+      ],
+      "created": "2026-11-06T23:30:00Z",
+      "version": "0.2.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "Step toward one URL anyone adds to their AI. do(request) finds the right tool from plain words (everyday-word map, honest 'nothing does that yet'); call(name, arguments) runs any tool; --front-door lists only do/call/what_can_you_do so the commons can grow to thousands of cells. --public exposes only tools marked stateless (holds no one's data) and still points people to local-only tools. Stdlib Streamable HTTP (POST /mcp, origin checks, health) and a Dockerfile; refuses to expose private books on a network address. Fixes search_cells passing the wrong shape to search.py, and a lock deadlock found by the new tests. Not yet hosted anywhere. uses=0.",
+      "prev_hash": "522b7b85d82e6dd9a24d70017e2d428161a88007c0e1fb341261864cedc1ae39",
+      "entry_hash": "1e65c16eaf9ea504b7b366a500393416ab90661c78355ea658015adce45cdeeb"
+    },
+    {
+      "id": "variants",
+      "title": "Variants: your own version of any tool, shareable, promotable",
+      "type": "other",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Fable 5.2): design, engine, tool-server integration, CI checks, promotion script, tests, docs",
+      "parents": [
+        "glean-mcp-front-door",
+        "small-business-core-v0.2",
+        "glean-commons-repo"
+      ],
+      "parent_hashes": [
+        "1e65c16eaf9ea504b7b366a500393416ab90661c78355ea658015adce45cdeeb",
+        "963a10e76860b8d3445125c0239f452aaf107b16758a811a6b855269ac8593a5",
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c"
+      ],
+      "created": "2026-11-12T17:40:00Z",
+      "version": "0.1.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "Timmy's idea: speak a change to a tool, keep it under your own version control, share it, and let liked versions propagate as the original. A variant is one content-addressed file (base tool + changed files + the wish). Tool server v0.3 runs the person's version in place of the original, re-fits it when the original changes, and falls back safely. Sharing goes through variants/shared with ledger credit; adoption is one file per GitHub account; at 30 independent adopters (ANALYST.md) promote_variant.py prepares a human-approved promotion. Also supports patches on pinned outside programs. Fold workflow now adds new dashboard files; the on-main stale check moved to the fold. uses=0.",
+      "prev_hash": "1e65c16eaf9ea504b7b366a500393416ab90661c78355ea658015adce45cdeeb",
+      "entry_hash": "ea405d362627d2fb861abc129226d55e712f1c1f1fac117ac388cc9fa5afb362"
+    },
+    {
+      "id": "variant-plan-before-pressure-e0bb1b9fc2",
+      "title": "Variant of invoice-followup: plan before pressure",
+      "type": "cell",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Fable 5.2): proposed and wrote the change, using the version tools themselves",
+      "parents": [
+        "invoice-followup-v0.2",
+        "variants"
+      ],
+      "parent_hashes": [
+        "b502e9e311dcb3eceaf7bf047f968703e8040cc5c95dfdb84fb612aa2c33d379",
+        "ea405d362627d2fb861abc129226d55e712f1c1f1fac117ac388cc9fa5afb362"
+      ],
+      "created": "2026-11-12T17:41:00Z",
+      "version": "variant",
+      "commit": "",
+      "uses": 0,
+      "notes": "First shared variant, made end to end with version_start/edit/test/save/share. The final notice offers a payment plan instead of hinting at 'further steps'. Wording proposed by Claude as a working example; 0 adopters; not promoted.",
+      "prev_hash": "ea405d362627d2fb861abc129226d55e712f1c1f1fac117ac388cc9fa5afb362",
+      "entry_hash": "3ddd388c344f6d838e27bac3bc66136c2b3f40ab921243b0d02d5b2b0ba37071"
+    }
+  ]
+}

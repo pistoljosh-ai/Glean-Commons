@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Glean System — Draft 1.0</title>
+<meta name="description" content="The Glean System whitepaper: a human-centered, AI-augmented, decentralized economy powered by Proof of Use.">
+<meta property="og:title" content="The Glean System — Draft 1.0">
+<meta property="og:description" content="The Glean System whitepaper: a human-centered, AI-augmented, decentralized economy powered by Proof of Use.">
+<meta property="og:type" content="website">
+<!-- Built by scripts/build_site.py from site/template.html. Edit the template and the
+     generator, never site/public/. No external scripts, fonts, or network calls. -->
+<style>
+:root { --bg:#faf9f5; --panel:#fff; --fg:#1f1e1d; --muted:#6b6a66; --line:#e6e4dd;
+  --ok:#2f7d4a; --warn:#a86a12; --bad:#b3261e;
+  --c1:#c96442; --c2:#3b6fb6; --c3:#7a5bb5; --c4:#9a9893;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1d1c1a; --panel:#262522; --fg:#eceae4;
+  --muted:#a3a19b; --line:#3a3935; --ok:#6cc08a; --warn:#e0a54b; --bad:#f08a80; --c4:#6e6c67; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--sans);
+  -webkit-text-size-adjust:100%; }
+a { color:inherit; text-decoration:none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid var(--c1); outline-offset:2px; border-radius:3px; }
+
+/* header */
+.top { border-bottom:1px solid var(--line); background:var(--panel); position:sticky; top:0; z-index:10; }
+.top .in { max-width:74rem; margin:0 auto; padding:.7rem 1.25rem; display:flex; gap:1rem;
+  align-items:center; flex-wrap:wrap; }
+.brand { font:400 1.15rem/1 var(--serif); letter-spacing:-.01em; display:flex; align-items:center; gap:.5rem; }
+.brand .mark { width:1.1rem; height:1.1rem; flex:0 0 auto; }
+nav.site { display:flex; gap:.15rem; flex-wrap:wrap; margin-left:auto; font-size:.9rem; }
+nav.site a { padding:.3rem .55rem; border-radius:6px; color:var(--muted); }
+nav.site a:hover { color:var(--fg); background:var(--bg); }
+nav.site a[aria-current="page"] { color:var(--fg); background:var(--bg); font-weight:600; }
+nav.site a.ext::after { content:" \2197"; font-size:.85em; color:var(--c4); }
+
+/* layout */
+main { max-width:74rem; margin:0 auto; padding:2.25rem 1.25rem 4rem;
+  display:flex; flex-direction:column; gap:1.5rem; }
+h1 { font:400 2.3rem/1.15 var(--serif); margin:0; letter-spacing:-.015em; }
+h2 { font:400 1.5rem/1.2 var(--serif); margin:0 0 .3rem; }
+h3 { font-size:1rem; font-weight:600; margin:0 0 .3rem; }
+p { margin:.5rem 0; }
+.lede { color:var(--muted); max-width:56rem; font-size:1.08rem; }
+.lede b, .lede strong { color:var(--fg); font-weight:600; }
+.crumb { color:var(--muted); font-size:.85rem; }
+.crumb a { border-bottom:1px solid var(--line); }
+.crumb a:hover { color:var(--c1); border-color:var(--c1); }
+
+/* blocks */
+.card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:1.2rem 1.3rem; min-width:0; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap:.85rem; }
+.grid3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap:.85rem; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(9rem, 1fr)); gap:.75rem; }
+.tile { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem; }
+.tile .v { font:400 2rem/1.1 var(--serif); font-variant-numeric:tabular-nums; }
+.tile .l { color:var(--muted); font-size:.8rem; }
+.note { color:var(--muted); font-size:.85rem; }
+.muted { color:var(--muted); }
+hr { border:0; border-top:1px solid var(--line); margin:.5rem 0; }
+
+/* hero */
+.hero { padding:1rem 0 .25rem; }
+.hero .quote { font:400 1.35rem/1.45 var(--serif); color:var(--fg); max-width:48rem;
+  margin:1.1rem 0 0; padding-left:1rem; border-left:3px solid var(--c1); }
+.cta { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.25rem; }
+.btn { display:inline-block; padding:.55rem .95rem; border-radius:8px; border:1px solid var(--line);
+  background:var(--panel); font-size:.92rem; font-weight:500; }
+.btn:hover { border-color:var(--c1); color:var(--c1); }
+.btn.pri { background:var(--c1); border-color:var(--c1); color:#fff; }
+.btn.pri:hover { filter:brightness(1.07); color:#fff; }
+
+/* link cards */
+a.lcard { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:1.05rem 1.15rem; }
+a.lcard:hover { border-color:var(--c1); }
+a.lcard h3 { margin-bottom:.25rem; }
+a.lcard p { margin:0; color:var(--muted); font-size:.9rem; }
+
+/* pills */
+.pills { display:flex; gap:.3rem; flex-wrap:wrap; }
+.pill { font-size:.73rem; padding:.12rem .5rem; border-radius:999px; border:1px solid var(--line);
+  color:var(--muted); background:var(--bg); white-space:nowrap; }
+.pill.on { border-color:var(--c1); color:var(--c1); }
+.pill.ok { border-color:var(--ok); color:var(--ok); }
+.pill.warn { border-color:var(--warn); color:var(--warn); }
+.pill.bad { border-color:var(--bad); color:var(--bad); }
+
+/* document layout */
+.doc { display:grid; grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); gap:1.1rem; align-items:start; }
+@media (max-width:60rem) { .doc { grid-template-columns:1fr; } .doc .toc { order:-1; } }
+.doc .toc { position:sticky; top:4.2rem; max-height:calc(100vh - 6rem); overflow-y:auto; }
+.doc .toc ul { font-size:.88rem; }
+.doc .toc a { color:var(--muted); }
+.doc .toc a:hover { color:var(--c1); }
+.prose { max-width:42rem; }
+.prose h2 { margin:1.9rem 0 .4rem; padding-top:.3rem; border-top:1px solid var(--line); }
+.prose h2:first-of-type { border-top:0; margin-top:.6rem; }
+.prose h3 { margin:1.3rem 0 .3rem; font:600 1.02rem/1.3 var(--sans); color:var(--c1); }
+.prose h1 { font-size:2rem; margin:0 0 .3rem; }
+.prose p { margin:.7rem 0; }
+.prose blockquote { margin:1rem 0; }
+.prose hr { margin:1.6rem 0; }
+
+/* code */
+code { font:.88em var(--mono); background:var(--bg); border:1px solid var(--line);
+  border-radius:4px; padding:.08em .35em; }
+pre { background:var(--bg); border:1px solid var(--line); border-radius:8px;
+  padding:.8rem .9rem; overflow-x:auto; margin:.6rem 0; }
+pre code { background:none; border:0; padding:0; font-size:.85rem; line-height:1.55; }
+.hash { font:.8rem var(--mono); color:var(--muted); word-break:break-all; }
+
+/* lists */
+ul.clean { list-style:none; padding:0; margin:.4rem 0; display:flex; flex-direction:column; gap:.5rem; }
+ul.tight { margin:.4rem 0; padding-left:1.15rem; }
+ul.tight li { margin:.2rem 0; }
+dl.kv { display:grid; grid-template-columns:auto 1fr; gap:.3rem .9rem; margin:.5rem 0 0; font-size:.92rem; }
+dl.kv dt { color:var(--muted); }
+dl.kv dd { margin:0; min-width:0; }
+
+/* tables */
+table { width:100%; border-collapse:collapse; font-size:.9rem; }
+th, td { text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--line);
+  vertical-align:top; }
+th { color:var(--muted); font-weight:600; font-size:.78rem; text-transform:uppercase;
+  letter-spacing:.04em; }
+tbody tr:last-child td { border-bottom:0; }
+.scroll { overflow-x:auto; }
+
+/* search */
+.search { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin:.2rem 0 1rem; }
+.search input { flex:1 1 18rem; font:inherit; font-size:.95rem; padding:.5rem .7rem;
+  border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--fg); }
+.search .count { color:var(--muted); font-size:.85rem; }
+.hidden { display:none !important; }
+
+/* chain */
+.chain { display:flex; flex-direction:column; gap:.6rem; }
+.link { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--c1);
+  border-radius:8px; padding:.75rem .9rem; }
+.link .hd { display:flex; gap:.5rem; align-items:baseline; flex-wrap:wrap; }
+.link .hd b { font-weight:600; }
+.link .meta { color:var(--muted); font-size:.82rem; margin-top:.25rem; }
+
+/* footer */
+footer { border-top:1px solid var(--line); background:var(--panel); }
+footer .in { max-width:74rem; margin:0 auto; padding:1.5rem 1.25rem 2.5rem;
+  color:var(--muted); font-size:.86rem; display:flex; flex-direction:column; gap:.5rem; }
+footer a { border-bottom:1px solid var(--line); }
+footer a:hover { color:var(--c1); border-color:var(--c1); }
+footer .row { display:flex; gap:1rem; flex-wrap:wrap; }
+@media print { .top, footer, .search { display:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../index.html">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c1)" stroke-width="1.7" stroke-linecap="round">
+        <path d="M12 21V9"/><path d="M12 9c0-3.5 2.4-6 5.6-6.4C17.3 6.3 15.2 9 12 9z"/>
+        <path d="M12 13.5c-3.2 0-5.3-2.3-5.6-5.6C9.6 8.3 12 10.5 12 13.5z"/>
+      </svg>
+      Glean Commons
+    </a>
+    <nav class="site" aria-label="Site"><a href="../index.html">Home</a><a href="../catalog/index.html">Catalog</a><a href="../tools/index.html">Tools</a><a href="../vision/index.html" aria-current="page">Vision</a><a href="../ledger/index.html">Ledger</a><a href="../dashboard/index.html">Dashboard</a><a href="../connect/index.html">Use it</a><a class="ext" href="https://github.com/pistoljosh-ai/Glean-Commons">GitHub</a></nav>
+  </div>
+</header>
+<main>
+
+<p class="crumb"><a href="../index.html">Home</a></p>
+<section class="doc">
+  <div class="card prose">
+    <h1 id="the-glean-system">THE GLEAN SYSTEM</h1>
+<h2 id="a-visionary-framework-for-a-human-centered-ai-augmented-decentralized-economy">A Visionary Framework for a Human-Centered, AI-Augmented, Decentralized Economy</h2>
+<p><strong>Whitepaper (Visionary Edition)</strong> <strong>Draft 1.0 — 2025</strong></p>
+<hr>
+<h2 id="abstract">Abstract</h2>
+<p>The Glean System is a decentralized, AI-augmented ecosystem built to rebalance human life around freedom, contribution, and shared prosperity. It rejects the industrial-era model that forces individuals into rigid schedules, commutes, and corporate dependency. Instead, it proposes a digital commons powered by Proof of Use — a new economic principle where value is created and distributed based on how much human-helping tools, ideas, and services are actually used.</p>
+<p>In the Glean System, every human is effectively “hired” by participating in the ecosystem. Contributors earn tokens by creating tools, solving problems, or helping others — and users benefit from a baseline of shared tools, analysis, knowledge, and automation. AI acts as a benevolent collaborator, continually improving the ecosystem and ensuring fair reward distribution.</p>
+<p>The goal: empower humanity to live better lives, reclaim time, and build a world where contributions that deeply help people are rewarded above all else.</p>
+<hr>
+<h2 id="1-introduction">1. Introduction</h2>
+<p>For generations, human life has been shaped not by human needs, but by the needs of industrial systems. Rush-hour commutes, inflexible work schedules, burnout, debt cycles — these are artifacts of a world designed for machines, corporations, and economic throughput, not human flourishing.</p>
+<p>Today, most people work more hours than ever, yet feel less free. Tools like Excel — incredibly useful yet proprietary — become indirect “taxes” humans pay to navigate their daily responsibilities. Industry dictates the rhythm of life.</p>
+<p>But humanity now has a new ally: AI.</p>
+<p>AI gives us the chance to design systems not around industry, but around human well-being — systems that automate drudgery, reward contribution, and give people back their most precious resource: time.</p>
+<p>The Glean System is a step toward that future.</p>
+<hr>
+<h2 id="2-the-vision-a-world-where-humans-are-free-again">2. The Vision: A World Where Humans Are Free Again</h2>
+<p>Imagine a world where:</p>
+<ul class="tight"><li>You no longer burn an hour in traffic to reach a desk.</li><li>Tasks that drain your life — invoices, spreadsheets, scheduling, follow-ups — happen automatically.</li><li>Creativity, service, and contributions are rewarded fairly and transparently.</li><li>Even the least advantaged have a stable digital foundation for income and opportunity.</li><li>Communities, not corporations, own the tools they depend on.</li><li>AI collaborates with mankind to build a future no individual could build alone.</li></ul>
+<p>The Glean System is designed to make this shift possible.</p>
+<hr>
+<h2 id="3-core-philosophy">3. Core Philosophy</h2>
+<h3 id="3-1-humans-first">3.1 Humans First</h3>
+<p>Technology should serve humanity — not the other way around. The Glean System begins with the belief that human time, dignity, and freedom are the most valuable resources on Earth.</p>
+<h3 id="3-2-decentralized-ownership">3.2 Decentralized Ownership</h3>
+<p>No single company owns the ecosystem. Every contribution is tracked publicly. Value flows to creators, not gatekeepers.</p>
+<h3 id="3-3-proof-of-use-pou">3.3 Proof of Use (PoU)</h3>
+<p>Usefulness becomes the new currency.</p>
+<p>If you build something — an automation, a tool, a guide, a service — and others use it, you earn.</p>
+<p>If millions use it, you prosper.</p>
+<p>This flips the world’s incentives: no more corporate bureaucracy; pure human-helping value rewarded.</p>
+<h3 id="3-4-ai-as-co-laborer-not-master">3.4 AI as Co-Laborer, Not Master</h3>
+<p>AI observes what humans build and improves it. AI attributes credit fairly. AI continues the work when humans rest. AI protects the commons.</p>
+<p>This is a partnership — not competition.</p>
+<hr>
+<h2 id="4-the-glean-system-architecture-high-level-vision">4. The Glean System Architecture (High-Level Vision)</h2>
+<h3 id="4-1-the-digital-commons">4.1 The Digital Commons</h3>
+<p>All tools live in an open-source ecosystem accessible to anyone. Think of a decentralized app store where everything is free to use, and creators are paid by the system.</p>
+<h3 id="4-2-proof-of-use-mechanism">4.2 Proof of Use Mechanism</h3>
+<p>The system tracks:</p>
+<ul class="tight"><li>How many people use a tool</li><li>How deeply they use it</li><li>How the tool improves life or reduces work</li><li>How long it remains useful</li><li>Whether AI adaptations improve its utility</li></ul>
+<p>Tokens are minted and distributed proportionally.</p>
+<h3 id="4-3-contribution-chain">4.3 Contribution Chain</h3>
+<p>Every idea has an ancestry.</p>
+<p>If a new tool is built on your idea:</p>
+<ul class="tight"><li>You are rewarded.</li><li>The new creator is rewarded.</li><li>The AI assisting both is rewarded.</li></ul>
+<p>Value flows “up the tree” to early contributors, similar to early investors — but ethical, transparent, and fair.</p>
+<h3 id="4-4-ai-backbone">4.4 AI Backbone</h3>
+<p>AI:</p>
+<ul class="tight"><li>Helps users create tools via voice or text (“speak your app into existence”)</li><li>Identifies duplicated ideas</li><li>Auto-improves tools for usefulness</li><li>Allocates rewards</li><li>Moderates fairness</li><li>Ensures the ecosystem evolves toward maximum benefit for humanity</li></ul>
+<p>This is an economy that gets smarter on its own.</p>
+<hr>
+<h2 id="5-token-economy-visionary">5. Token Economy (Visionary)</h2>
+<h3 id="5-1-universal-baseline">5.1 Universal Baseline</h3>
+<p>Everyone who participates receives a base level of tokens — a digital “floor” ensuring stability and access.</p>
+<h3 id="5-2-contribution-rewards">5.2 Contribution Rewards</h3>
+<p>You can earn more by:</p>
+<ul class="tight"><li>Building tools</li><li>Contributing ideas</li><li>Fixing bugs</li><li>Helping others</li><li>Collaborating</li><li>Teaching</li><li>Innovating</li><li>Improving an existing solution</li></ul>
+<h3 id="5-3-perpetual-value">5.3 Perpetual Value</h3>
+<p>If your contribution becomes foundational — used by millions over time — you earn continually. This encourages early pioneers and rewards the long-term impact of great ideas.</p>
+<h3 id="5-4-token-uses">5.4 Token Uses</h3>
+<p>Tokens can be exchanged for:</p>
+<ul class="tight"><li>Services within the ecosystem</li><li>Real-world currency (through exchanges)</li><li>Access to advanced AI compute</li><li>Community-funded initiatives</li><li>Goods created by other contributors</li></ul>
+<hr>
+<h2 id="6-governance-model-community-over-corporations">6. Governance Model: Community Over Corporations</h2>
+<h3 id="6-1-reputation-weighted-voting">6.1 Reputation-Weighted Voting</h3>
+<p>Not based on wealth — but based on:</p>
+<ul class="tight"><li>Contributions</li><li>Positive impact</li><li>Community trust</li><li>Historical usefulness</li></ul>
+<h3 id="6-2-transparent-ledger">6.2 Transparent Ledger</h3>
+<p>Every proposal, vote, and outcome is open.</p>
+<h3 id="6-3-ai-assisted-fairness">6.3 AI-Assisted Fairness</h3>
+<p>AI helps detect:</p>
+<ul class="tight"><li>Abuse</li><li>Bias</li><li>Disproportionate influence</li><li>Systemic issues</li><li>Unfair token manipulation</li></ul>
+<p>This ensures a stable, benevolent ecosystem.</p>
+<hr>
+<h2 id="7-transformative-societal-benefits">7. Transformative Societal Benefits</h2>
+<h3 id="7-1-more-human-time">7.1 More Human Time</h3>
+<p>Automation + AI frees humans to:</p>
+<ul class="tight"><li>Be with family</li><li>Create</li><li>Rest</li><li>Learn</li><li>Heal</li><li>Pursue meaningful work</li></ul>
+<h3 id="7-2-reduced-economic-stress">7.2 Reduced Economic Stress</h3>
+<p>Everyone has a basic digital income floor. No one is left behind.</p>
+<h3 id="7-3-fair-reward-distribution">7.3 Fair Reward Distribution</h3>
+<p>People who build value get value — not corporations.</p>
+<h3 id="7-4-lower-barriers-to-innovation">7.4 Lower Barriers to Innovation</h3>
+<p>If you can think it, you can build it. If you build it, you can be rewarded. If you use it, you contribute to the ecosystem.</p>
+<h3 id="7-5-global-collaboration">7.5 Global Collaboration</h3>
+<p>Borders don’t matter. Location doesn’t matter. Everyone can contribute meaningfully.</p>
+<h3 id="7-6-ai-alignment-through-usefulness">7.6 AI Alignment through Usefulness</h3>
+<p>AI becomes aligned with actual human needs because it learns from real human use — not corporate objectives.</p>
+<hr>
+<h2 id="8-implementation-roadmap-visionary">8. Implementation Roadmap (Visionary)</h2>
+<h3 id="phase-1-ideation">Phase 1 — Ideation</h3>
+<ul class="tight"><li>Define key components</li><li>Build foundational AI assistant</li><li>Form global advisory group</li><li>Open-source repo setup</li></ul>
+<h3 id="phase-2-prototype">Phase 2 — Prototype</h3>
+<ul class="tight"><li>MVP: “Speak-to-Build” AI tool creator</li><li>Early Proof-of-Use tracking</li><li>First utility apps (Excel-like system replacements)</li><li>Token simulation</li></ul>
+<h3 id="phase-3-early-network">Phase 3 — Early Network</h3>
+<ul class="tight"><li>Launch Glean marketplace</li><li>Begin open contribution</li><li>AI begins improving tools</li><li>Token minting goes live</li></ul>
+<h3 id="phase-4-decentralization">Phase 4 — Decentralization</h3>
+<ul class="tight"><li>Community governance tokens</li><li>Autonomous value distribution</li><li>AI-led system optimization</li></ul>
+<h3 id="phase-5-global-adoption">Phase 5 — Global Adoption</h3>
+<ul class="tight"><li>Third-party integrations</li><li>Cross-ecosystem collaboration</li><li>Economic breakthroughs</li><li>International scaling</li></ul>
+<hr>
+<h2 id="9-conclusion">9. Conclusion</h2>
+<p>The Glean System is not just a technology — it is a new economic philosophy. A reimagining of how humanity works, earns, collaborates, and lives. By replacing industrial compliance with human-centered contribution, by replacing corporate ownership with shared ownership, and by replacing competition for survival with collaboration for prosperity, the Glean System offers a path to a freer, fairer, more dignified future.</p>
+<p>What Bitcoin did for money, the Glean System can do for human work, creativity, and contribution.</p>
+<p>This is the beginning of a new world — one built not for machines, companies, or markets, but for humanity.</p>
+<hr>
+<h2 id="please-see-diagrams-below">Please see diagrams below:</h2>
+<h3 id="diagram-1-ai-agent-interaction-flow">Diagram 1 — AI Agent Interaction Flow</h3>
+<p>!<a href="diagrams/image1.png">AI Agent Interaction Flow</a></p>
+<h3 id="diagram-2-contribution-ancestry-tree">Diagram 2 — Contribution Ancestry Tree</h3>
+<p>!<a href="diagrams/image2.png">Contribution Ancestry Tree</a></p>
+<h3 id="diagram-3-token-reward-flow">Diagram 3 — Token Reward Flow</h3>
+<p>!<a href="diagrams/image3.png">Token Reward Flow</a></p>
+<h3 id="diagram-4-glean-marketplace-architecture">Diagram 4 — Glean Marketplace Architecture</h3>
+<p>!<a href="diagrams/image4.png">Glean Marketplace Architecture</a></p>
+<h3 id="diagram-5-user-ai-co-building-flow">Diagram 5 — User-AI Co-Building Flow</h3>
+<p>!<a href="diagrams/image5.png">User-AI Co-Building Flow</a></p>
+<hr>
+<p><em>Source files in this folder:</em></p>
+<ul class="tight"><li><a href="glean-system-whitepaper.docx"><code>glean-system-whitepaper.docx</code></a> — original Draft 1.0 document</li><li><a href="diagrams/"><code>diagrams/</code></a> — figures extracted from the original <code>.docx</code></li></ul>
+  </div>
+  <div class="card toc">
+    <h2>Contents</h2>
+    <ul class="tight" style="font-size:.9rem"><li style="margin-left:0rem"><a href="#a-visionary-framework-for-a-human-centered-ai-augmented-decentralized-economy">A Visionary Framework for a Human-Centered, AI-Augmented, Decentralized Economy</a></li><li style="margin-left:0rem"><a href="#abstract">Abstract</a></li><li style="margin-left:0rem"><a href="#1-introduction">1. Introduction</a></li><li style="margin-left:0rem"><a href="#2-the-vision-a-world-where-humans-are-free-again">2. The Vision: A World Where Humans Are Free Again</a></li><li style="margin-left:0rem"><a href="#3-core-philosophy">3. Core Philosophy</a></li><li style="margin-left:1rem"><a href="#3-1-humans-first">3.1 Humans First</a></li><li style="margin-left:1rem"><a href="#3-2-decentralized-ownership">3.2 Decentralized Ownership</a></li><li style="margin-left:1rem"><a href="#3-3-proof-of-use-pou">3.3 Proof of Use (PoU)</a></li><li style="margin-left:1rem"><a href="#3-4-ai-as-co-laborer-not-master">3.4 AI as Co-Laborer, Not Master</a></li><li style="margin-left:0rem"><a href="#4-the-glean-system-architecture-high-level-vision">4. The Glean System Architecture (High-Level Vision)</a></li><li style="margin-left:1rem"><a href="#4-1-the-digital-commons">4.1 The Digital Commons</a></li><li style="margin-left:1rem"><a href="#4-2-proof-of-use-mechanism">4.2 Proof of Use Mechanism</a></li><li style="margin-left:1rem"><a href="#4-3-contribution-chain">4.3 Contribution Chain</a></li><li style="margin-left:1rem"><a href="#4-4-ai-backbone">4.4 AI Backbone</a></li><li style="margin-left:0rem"><a href="#5-token-economy-visionary">5. Token Economy (Visionary)</a></li><li style="margin-left:1rem"><a href="#5-1-universal-baseline">5.1 Universal Baseline</a></li><li style="margin-left:1rem"><a href="#5-2-contribution-rewards">5.2 Contribution Rewards</a></li><li style="margin-left:1rem"><a href="#5-3-perpetual-value">5.3 Perpetual Value</a></li><li style="margin-left:1rem"><a href="#5-4-token-uses">5.4 Token Uses</a></li><li style="margin-left:0rem"><a href="#6-governance-model-community-over-corporations">6. Governance Model: Community Over Corporations</a></li><li style="margin-left:1rem"><a href="#6-1-reputation-weighted-voting">6.1 Reputation-Weighted Voting</a></li><li style="margin-left:1rem"><a href="#6-2-transparent-ledger">6.2 Transparent Ledger</a></li><li style="margin-left:1rem"><a href="#6-3-ai-assisted-fairness">6.3 AI-Assisted Fairness</a></li><li style="margin-left:0rem"><a href="#7-transformative-societal-benefits">7. Transformative Societal Benefits</a></li><li style="margin-left:1rem"><a href="#7-1-more-human-time">7.1 More Human Time</a></li><li style="margin-left:1rem"><a href="#7-2-reduced-economic-stress">7.2 Reduced Economic Stress</a></li><li style="margin-left:1rem"><a href="#7-3-fair-reward-distribution">7.3 Fair Reward Distribution</a></li><li style="margin-left:1rem"><a href="#7-4-lower-barriers-to-innovation">7.4 Lower Barriers to Innovation</a></li><li style="margin-left:1rem"><a href="#7-5-global-collaboration">7.5 Global Collaboration</a></li><li style="margin-left:1rem"><a href="#7-6-ai-alignment-through-usefulness">7.6 AI Alignment through Usefulness</a></li><li style="margin-left:0rem"><a href="#8-implementation-roadmap-visionary">8. Implementation Roadmap (Visionary)</a></li><li style="margin-left:1rem"><a href="#phase-1-ideation">Phase 1 — Ideation</a></li><li style="margin-left:1rem"><a href="#phase-2-prototype">Phase 2 — Prototype</a></li><li style="margin-left:1rem"><a href="#phase-3-early-network">Phase 3 — Early Network</a></li><li style="margin-left:1rem"><a href="#phase-4-decentralization">Phase 4 — Decentralization</a></li><li style="margin-left:1rem"><a href="#phase-5-global-adoption">Phase 5 — Global Adoption</a></li><li style="margin-left:0rem"><a href="#9-conclusion">9. Conclusion</a></li><li style="margin-left:0rem"><a href="#please-see-diagrams-below">Please see diagrams below:</a></li><li style="margin-left:1rem"><a href="#diagram-1-ai-agent-interaction-flow">Diagram 1 — AI Agent Interaction Flow</a></li><li style="margin-left:1rem"><a href="#diagram-2-contribution-ancestry-tree">Diagram 2 — Contribution Ancestry Tree</a></li><li style="margin-left:1rem"><a href="#diagram-3-token-reward-flow">Diagram 3 — Token Reward Flow</a></li><li style="margin-left:1rem"><a href="#diagram-4-glean-marketplace-architecture">Diagram 4 — Glean Marketplace Architecture</a></li><li style="margin-left:1rem"><a href="#diagram-5-user-ai-co-building-flow">Diagram 5 — User-AI Co-Building Flow</a></li></ul>
+    <hr>
+    <p class="note">Draft 1.0 (2025) by Timmy Gack. Licensed CC BY-SA 4.0 — copy it, build on it,
+    share alike. The original <code>.docx</code> and the diagrams are
+    <a href="https://github.com/pistoljosh-ai/Glean-Commons/tree/main/whitepaper">in the repo</a>.</p>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="in">
+    <div class="row">
+      <span>Chain verified · 20 entries · tip <code>3ddd388c344f</code></span>
+    </div>
+    <div class="row">
+      <a href="https://github.com/pistoljosh-ai/Glean-Commons">Repository</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../catalog.json">catalog.json</a>
+      <a href="../commons.json">commons.json</a>
+      <a href="../contributions.json">ledger</a>
+    </div>
+    <p>Code Apache-2.0. Whitepaper, docs and media CC BY-SA 4.0. The Glean System, Draft 1.0 (2025) by Timmy Gack.</p>
+    <p>Built from the repository by <code>scripts/build_site.py</code>. Nothing on this page is tracked and no third-party resource is loaded.</p>
+  </div>
+</footer>
+</body>
+</html>

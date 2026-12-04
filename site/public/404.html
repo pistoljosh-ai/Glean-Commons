@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found — Glean Commons</title>
+<meta name="description" content="That page is not part of the commons.">
+<meta property="og:title" content="Not found — Glean Commons">
+<meta property="og:description" content="That page is not part of the commons.">
+<meta property="og:type" content="website">
+<!-- Built by scripts/build_site.py from site/template.html. Edit the template and the
+     generator, never site/public/. No external scripts, fonts, or network calls. -->
+<style>
+:root { --bg:#faf9f5; --panel:#fff; --fg:#1f1e1d; --muted:#6b6a66; --line:#e6e4dd;
+  --ok:#2f7d4a; --warn:#a86a12; --bad:#b3261e;
+  --c1:#c96442; --c2:#3b6fb6; --c3:#7a5bb5; --c4:#9a9893;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1d1c1a; --panel:#262522; --fg:#eceae4;
+  --muted:#a3a19b; --line:#3a3935; --ok:#6cc08a; --warn:#e0a54b; --bad:#f08a80; --c4:#6e6c67; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--sans);
+  -webkit-text-size-adjust:100%; }
+a { color:inherit; text-decoration:none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid var(--c1); outline-offset:2px; border-radius:3px; }
+
+/* header */
+.top { border-bottom:1px solid var(--line); background:var(--panel); position:sticky; top:0; z-index:10; }
+.top .in { max-width:74rem; margin:0 auto; padding:.7rem 1.25rem; display:flex; gap:1rem;
+  align-items:center; flex-wrap:wrap; }
+.brand { font:400 1.15rem/1 var(--serif); letter-spacing:-.01em; display:flex; align-items:center; gap:.5rem; }
+.brand .mark { width:1.1rem; height:1.1rem; flex:0 0 auto; }
+nav.site { display:flex; gap:.15rem; flex-wrap:wrap; margin-left:auto; font-size:.9rem; }
+nav.site a { padding:.3rem .55rem; border-radius:6px; color:var(--muted); }
+nav.site a:hover { color:var(--fg); background:var(--bg); }
+nav.site a[aria-current="page"] { color:var(--fg); background:var(--bg); font-weight:600; }
+nav.site a.ext::after { content:" \2197"; font-size:.85em; color:var(--c4); }
+
+/* layout */
+main { max-width:74rem; margin:0 auto; padding:2.25rem 1.25rem 4rem;
+  display:flex; flex-direction:column; gap:1.5rem; }
+h1 { font:400 2.3rem/1.15 var(--serif); margin:0; letter-spacing:-.015em; }
+h2 { font:400 1.5rem/1.2 var(--serif); margin:0 0 .3rem; }
+h3 { font-size:1rem; font-weight:600; margin:0 0 .3rem; }
+p { margin:.5rem 0; }
+.lede { color:var(--muted); max-width:56rem; font-size:1.08rem; }
+.lede b, .lede strong { color:var(--fg); font-weight:600; }
+.crumb { color:var(--muted); font-size:.85rem; }
+.crumb a { border-bottom:1px solid var(--line); }
+.crumb a:hover { color:var(--c1); border-color:var(--c1); }
+
+/* blocks */
+.card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:1.2rem 1.3rem; min-width:0; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap:.85rem; }
+.grid3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap:.85rem; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(9rem, 1fr)); gap:.75rem; }
+.tile { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem; }
+.tile .v { font:400 2rem/1.1 var(--serif); font-variant-numeric:tabular-nums; }
+.tile .l { color:var(--muted); font-size:.8rem; }
+.note { color:var(--muted); font-size:.85rem; }
+.muted { color:var(--muted); }
+hr { border:0; border-top:1px solid var(--line); margin:.5rem 0; }
+
+/* hero */
+.hero { padding:1rem 0 .25rem; }
+.hero .quote { font:400 1.35rem/1.45 var(--serif); color:var(--fg); max-width:48rem;
+  margin:1.1rem 0 0; padding-left:1rem; border-left:3px solid var(--c1); }
+.cta { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.25rem; }
+.btn { display:inline-block; padding:.55rem .95rem; border-radius:8px; border:1px solid var(--line);
+  background:var(--panel); font-size:.92rem; font-weight:500; }
+.btn:hover { border-color:var(--c1); color:var(--c1); }
+.btn.pri { background:var(--c1); border-color:var(--c1); color:#fff; }
+.btn.pri:hover { filter:brightness(1.07); color:#fff; }
+
+/* link cards */
+a.lcard { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:1.05rem 1.15rem; }
+a.lcard:hover { border-color:var(--c1); }
+a.lcard h3 { margin-bottom:.25rem; }
+a.lcard p { margin:0; color:var(--muted); font-size:.9rem; }
+
+/* pills */
+.pills { display:flex; gap:.3rem; flex-wrap:wrap; }
+.pill { font-size:.73rem; padding:.12rem .5rem; border-radius:999px; border:1px solid var(--line);
+  color:var(--muted); background:var(--bg); white-space:nowrap; }
+.pill.on { border-color:var(--c1); color:var(--c1); }
+.pill.ok { border-color:var(--ok); color:var(--ok); }
+.pill.warn { border-color:var(--warn); color:var(--warn); }
+.pill.bad { border-color:var(--bad); color:var(--bad); }
+
+/* document layout */
+.doc { display:grid; grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); gap:1.1rem; align-items:start; }
+@media (max-width:60rem) { .doc { grid-template-columns:1fr; } .doc .toc { order:-1; } }
+.doc .toc { position:sticky; top:4.2rem; max-height:calc(100vh - 6rem); overflow-y:auto; }
+.doc .toc ul { font-size:.88rem; }
+.doc .toc a { color:var(--muted); }
+.doc .toc a:hover { color:var(--c1); }
+.prose { max-width:42rem; }
+.prose h2 { margin:1.9rem 0 .4rem; padding-top:.3rem; border-top:1px solid var(--line); }
+.prose h2:first-of-type { border-top:0; margin-top:.6rem; }
+.prose h3 { margin:1.3rem 0 .3rem; font:600 1.02rem/1.3 var(--sans); color:var(--c1); }
+.prose h1 { font-size:2rem; margin:0 0 .3rem; }
+.prose p { margin:.7rem 0; }
+.prose blockquote { margin:1rem 0; }
+.prose hr { margin:1.6rem 0; }
+
+/* code */
+code { font:.88em var(--mono); background:var(--bg); border:1px solid var(--line);
+  border-radius:4px; padding:.08em .35em; }
+pre { background:var(--bg); border:1px solid var(--line); border-radius:8px;
+  padding:.8rem .9rem; overflow-x:auto; margin:.6rem 0; }
+pre code { background:none; border:0; padding:0; font-size:.85rem; line-height:1.55; }
+.hash { font:.8rem var(--mono); color:var(--muted); word-break:break-all; }
+
+/* lists */
+ul.clean { list-style:none; padding:0; margin:.4rem 0; display:flex; flex-direction:column; gap:.5rem; }
+ul.tight { margin:.4rem 0; padding-left:1.15rem; }
+ul.tight li { margin:.2rem 0; }
+dl.kv { display:grid; grid-template-columns:auto 1fr; gap:.3rem .9rem; margin:.5rem 0 0; font-size:.92rem; }
+dl.kv dt { color:var(--muted); }
+dl.kv dd { margin:0; min-width:0; }
+
+/* tables */
+table { width:100%; border-collapse:collapse; font-size:.9rem; }
+th, td { text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--line);
+  vertical-align:top; }
+th { color:var(--muted); font-weight:600; font-size:.78rem; text-transform:uppercase;
+  letter-spacing:.04em; }
+tbody tr:last-child td { border-bottom:0; }
+.scroll { overflow-x:auto; }
+
+/* search */
+.search { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin:.2rem 0 1rem; }
+.search input { flex:1 1 18rem; font:inherit; font-size:.95rem; padding:.5rem .7rem;
+  border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--fg); }
+.search .count { color:var(--muted); font-size:.85rem; }
+.hidden { display:none !important; }
+
+/* chain */
+.chain { display:flex; flex-direction:column; gap:.6rem; }
+.link { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--c1);
+  border-radius:8px; padding:.75rem .9rem; }
+.link .hd { display:flex; gap:.5rem; align-items:baseline; flex-wrap:wrap; }
+.link .hd b { font-weight:600; }
+.link .meta { color:var(--muted); font-size:.82rem; margin-top:.25rem; }
+
+/* footer */
+footer { border-top:1px solid var(--line); background:var(--panel); }
+footer .in { max-width:74rem; margin:0 auto; padding:1.5rem 1.25rem 2.5rem;
+  color:var(--muted); font-size:.86rem; display:flex; flex-direction:column; gap:.5rem; }
+footer a { border-bottom:1px solid var(--line); }
+footer a:hover { color:var(--c1); border-color:var(--c1); }
+footer .row { display:flex; gap:1rem; flex-wrap:wrap; }
+@media print { .top, footer, .search { display:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c1)" stroke-width="1.7" stroke-linecap="round">
+        <path d="M12 21V9"/><path d="M12 9c0-3.5 2.4-6 5.6-6.4C17.3 6.3 15.2 9 12 9z"/>
+        <path d="M12 13.5c-3.2 0-5.3-2.3-5.6-5.6C9.6 8.3 12 10.5 12 13.5z"/>
+      </svg>
+      Glean Commons
+    </a>
+    <nav class="site" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="catalog/index.html">Catalog</a><a href="tools/index.html">Tools</a><a href="vision/index.html">Vision</a><a href="ledger/index.html">Ledger</a><a href="dashboard/index.html">Dashboard</a><a href="connect/index.html">Use it</a><a class="ext" href="https://github.com/pistoljosh-ai/Glean-Commons">GitHub</a></nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <h1>Nothing here</h1>
+  <p class="lede">That page is not part of the commons. Nothing is lost — the registry knows where
+  everything lives.</p>
+  <div class="cta">
+    <a class="btn pri" href="https://pistoljosh-ai.github.io/Glean-Commons/catalog/">Browse the catalog</a>
+    <a class="btn" href="https://pistoljosh-ai.github.io/Glean-Commons/">Home</a>
+    <a class="btn" href="https://github.com/pistoljosh-ai/Glean-Commons">Repository</a>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="in">
+    <div class="row">
+      <span>Chain verified · 20 entries · tip <code>3ddd388c344f</code></span>
+    </div>
+    <div class="row">
+      <a href="https://github.com/pistoljosh-ai/Glean-Commons">Repository</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="catalog.json">catalog.json</a>
+      <a href="commons.json">commons.json</a>
+      <a href="contributions.json">ledger</a>
+    </div>
+    <p>Code Apache-2.0. Whitepaper, docs and media CC BY-SA 4.0. The Glean System, Draft 1.0 (2025) by Timmy Gack.</p>
+    <p>Built from the repository by <code>scripts/build_site.py</code>. Nothing on this page is tracked and no third-party resource is loaded.</p>
+  </div>
+</footer>
+</body>
+</html>

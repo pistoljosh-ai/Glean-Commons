@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribution chain — Glean Commons</title>
+<meta name="description" content="The hash-linked Glean Commons ledger: who built what, on whose work, with which AI.">
+<meta property="og:title" content="Contribution chain — Glean Commons">
+<meta property="og:description" content="The hash-linked Glean Commons ledger: who built what, on whose work, with which AI.">
+<meta property="og:type" content="website">
+<!-- Built by scripts/build_site.py from site/template.html. Edit the template and the
+     generator, never site/public/. No external scripts, fonts, or network calls. -->
+<style>
+:root { --bg:#faf9f5; --panel:#fff; --fg:#1f1e1d; --muted:#6b6a66; --line:#e6e4dd;
+  --ok:#2f7d4a; --warn:#a86a12; --bad:#b3261e;
+  --c1:#c96442; --c2:#3b6fb6; --c3:#7a5bb5; --c4:#9a9893;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1d1c1a; --panel:#262522; --fg:#eceae4;
+  --muted:#a3a19b; --line:#3a3935; --ok:#6cc08a; --warn:#e0a54b; --bad:#f08a80; --c4:#6e6c67; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--sans);
+  -webkit-text-size-adjust:100%; }
+a { color:inherit; text-decoration:none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid var(--c1); outline-offset:2px; border-radius:3px; }
+
+/* header */
+.top { border-bottom:1px solid var(--line); background:var(--panel); position:sticky; top:0; z-index:10; }
+.top .in { max-width:74rem; margin:0 auto; padding:.7rem 1.25rem; display:flex; gap:1rem;
+  align-items:center; flex-wrap:wrap; }
+.brand { font:400 1.15rem/1 var(--serif); letter-spacing:-.01em; display:flex; align-items:center; gap:.5rem; }
+.brand .mark { width:1.1rem; height:1.1rem; flex:0 0 auto; }
+nav.site { display:flex; gap:.15rem; flex-wrap:wrap; margin-left:auto; font-size:.9rem; }
+nav.site a { padding:.3rem .55rem; border-radius:6px; color:var(--muted); }
+nav.site a:hover { color:var(--fg); background:var(--bg); }
+nav.site a[aria-current="page"] { color:var(--fg); background:var(--bg); font-weight:600; }
+nav.site a.ext::after { content:" \2197"; font-size:.85em; color:var(--c4); }
+
+/* layout */
+main { max-width:74rem; margin:0 auto; padding:2.25rem 1.25rem 4rem;
+  display:flex; flex-direction:column; gap:1.5rem; }
+h1 { font:400 2.3rem/1.15 var(--serif); margin:0; letter-spacing:-.015em; }
+h2 { font:400 1.5rem/1.2 var(--serif); margin:0 0 .3rem; }
+h3 { font-size:1rem; font-weight:600; margin:0 0 .3rem; }
+p { margin:.5rem 0; }
+.lede { color:var(--muted); max-width:56rem; font-size:1.08rem; }
+.lede b, .lede strong { color:var(--fg); font-weight:600; }
+.crumb { color:var(--muted); font-size:.85rem; }
+.crumb a { border-bottom:1px solid var(--line); }
+.crumb a:hover { color:var(--c1); border-color:var(--c1); }
+
+/* blocks */
+.card { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:1.2rem 1.3rem; min-width:0; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap:.85rem; }
+.grid3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap:.85rem; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(9rem, 1fr)); gap:.75rem; }
+.tile { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem; }
+.tile .v { font:400 2rem/1.1 var(--serif); font-variant-numeric:tabular-nums; }
+.tile .l { color:var(--muted); font-size:.8rem; }
+.note { color:var(--muted); font-size:.85rem; }
+.muted { color:var(--muted); }
+hr { border:0; border-top:1px solid var(--line); margin:.5rem 0; }
+
+/* hero */
+.hero { padding:1rem 0 .25rem; }
+.hero .quote { font:400 1.35rem/1.45 var(--serif); color:var(--fg); max-width:48rem;
+  margin:1.1rem 0 0; padding-left:1rem; border-left:3px solid var(--c1); }
+.cta { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.25rem; }
+.btn { display:inline-block; padding:.55rem .95rem; border-radius:8px; border:1px solid var(--line);
+  background:var(--panel); font-size:.92rem; font-weight:500; }
+.btn:hover { border-color:var(--c1); color:var(--c1); }
+.btn.pri { background:var(--c1); border-color:var(--c1); color:#fff; }
+.btn.pri:hover { filter:brightness(1.07); color:#fff; }
+
+/* link cards */
+a.lcard { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:1.05rem 1.15rem; }
+a.lcard:hover { border-color:var(--c1); }
+a.lcard h3 { margin-bottom:.25rem; }
+a.lcard p { margin:0; color:var(--muted); font-size:.9rem; }
+
+/* pills */
+.pills { display:flex; gap:.3rem; flex-wrap:wrap; }
+.pill { font-size:.73rem; padding:.12rem .5rem; border-radius:999px; border:1px solid var(--line);
+  color:var(--muted); background:var(--bg); white-space:nowrap; }
+.pill.on { border-color:var(--c1); color:var(--c1); }
+.pill.ok { border-color:var(--ok); color:var(--ok); }
+.pill.warn { border-color:var(--warn); color:var(--warn); }
+.pill.bad { border-color:var(--bad); color:var(--bad); }
+
+/* document layout */
+.doc { display:grid; grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); gap:1.1rem; align-items:start; }
+@media (max-width:60rem) { .doc { grid-template-columns:1fr; } .doc .toc { order:-1; } }
+.doc .toc { position:sticky; top:4.2rem; max-height:calc(100vh - 6rem); overflow-y:auto; }
+.doc .toc ul { font-size:.88rem; }
+.doc .toc a { color:var(--muted); }
+.doc .toc a:hover { color:var(--c1); }
+.prose { max-width:42rem; }
+.prose h2 { margin:1.9rem 0 .4rem; padding-top:.3rem; border-top:1px solid var(--line); }
+.prose h2:first-of-type { border-top:0; margin-top:.6rem; }
+.prose h3 { margin:1.3rem 0 .3rem; font:600 1.02rem/1.3 var(--sans); color:var(--c1); }
+.prose h1 { font-size:2rem; margin:0 0 .3rem; }
+.prose p { margin:.7rem 0; }
+.prose blockquote { margin:1rem 0; }
+.prose hr { margin:1.6rem 0; }
+
+/* code */
+code { font:.88em var(--mono); background:var(--bg); border:1px solid var(--line);
+  border-radius:4px; padding:.08em .35em; }
+pre { background:var(--bg); border:1px solid var(--line); border-radius:8px;
+  padding:.8rem .9rem; overflow-x:auto; margin:.6rem 0; }
+pre code { background:none; border:0; padding:0; font-size:.85rem; line-height:1.55; }
+.hash { font:.8rem var(--mono); color:var(--muted); word-break:break-all; }
+
+/* lists */
+ul.clean { list-style:none; padding:0; margin:.4rem 0; display:flex; flex-direction:column; gap:.5rem; }
+ul.tight { margin:.4rem 0; padding-left:1.15rem; }
+ul.tight li { margin:.2rem 0; }
+dl.kv { display:grid; grid-template-columns:auto 1fr; gap:.3rem .9rem; margin:.5rem 0 0; font-size:.92rem; }
+dl.kv dt { color:var(--muted); }
+dl.kv dd { margin:0; min-width:0; }
+
+/* tables */
+table { width:100%; border-collapse:collapse; font-size:.9rem; }
+th, td { text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--line);
+  vertical-align:top; }
+th { color:var(--muted); font-weight:600; font-size:.78rem; text-transform:uppercase;
+  letter-spacing:.04em; }
+tbody tr:last-child td { border-bottom:0; }
+.scroll { overflow-x:auto; }
+
+/* search */
+.search { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin:.2rem 0 1rem; }
+.search input { flex:1 1 18rem; font:inherit; font-size:.95rem; padding:.5rem .7rem;
+  border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--fg); }
+.search .count { color:var(--muted); font-size:.85rem; }
+.hidden { display:none !important; }
+
+/* chain */
+.chain { display:flex; flex-direction:column; gap:.6rem; }
+.link { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--c1);
+  border-radius:8px; padding:.75rem .9rem; }
+.link .hd { display:flex; gap:.5rem; align-items:baseline; flex-wrap:wrap; }
+.link .hd b { font-weight:600; }
+.link .meta { color:var(--muted); font-size:.82rem; margin-top:.25rem; }
+
+/* footer */
+footer { border-top:1px solid var(--line); background:var(--panel); }
+footer .in { max-width:74rem; margin:0 auto; padding:1.5rem 1.25rem 2.5rem;
+  color:var(--muted); font-size:.86rem; display:flex; flex-direction:column; gap:.5rem; }
+footer a { border-bottom:1px solid var(--line); }
+footer a:hover { color:var(--c1); border-color:var(--c1); }
+footer .row { display:flex; gap:1rem; flex-wrap:wrap; }
+@media print { .top, footer, .search { display:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../index.html">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--c1)" stroke-width="1.7" stroke-linecap="round">
+        <path d="M12 21V9"/><path d="M12 9c0-3.5 2.4-6 5.6-6.4C17.3 6.3 15.2 9 12 9z"/>
+        <path d="M12 13.5c-3.2 0-5.3-2.3-5.6-5.6C9.6 8.3 12 10.5 12 13.5z"/>
+      </svg>
+      Glean Commons
+    </a>
+    <nav class="site" aria-label="Site"><a href="../index.html">Home</a><a href="../catalog/index.html">Catalog</a><a href="../tools/index.html">Tools</a><a href="../vision/index.html">Vision</a><a href="../ledger/index.html" aria-current="page">Ledger</a><a href="../dashboard/index.html">Dashboard</a><a href="../connect/index.html">Use it</a><a class="ext" href="https://github.com/pistoljosh-ai/Glean-Commons">GitHub</a></nav>
+  </div>
+</header>
+<main>
+
+<p class="crumb"><a href="../index.html">Home</a></p>
+<section class="hero">
+  <h1>The contribution chain</h1>
+  <p class="lede">Who built what, on whose work, and which AI helped. Each entry is hashed over its
+  own content plus the hash before it, so the record cannot be quietly rewritten — change one line
+  and every hash after it stops matching. <b>Release tips are anchored with OpenTimestamps.</b></p>
+</section>
+
+<section class="grid2">
+  <div class="card">
+    <h2>Integrity</h2>
+    <dl class="kv"><dt>Hash chain</dt><dd><span class="pill ok">20 entries verified</span></dd><dt>Registry agrees with manifests</dt><dd><span class="pill ok">19 projects agree</span></dd><dt>Timestamp anchors</dt><dd><span class="pill ok">1 anchored tip(s)</span></dd></dl>
+    <p class="note" style="margin-top:.7rem">Checked on every pull request and every push to main,
+    and reproducible on your own machine:</p>
+    <pre><code>python3 ledger/verify.py</code></pre>
+  </div>
+  <div class="card">
+    <h2>How the chain is formed</h2>
+    <dl class="kv">
+      <dt>Hash</dt><dd><code>sha256</code> over JSON object excluding entry_hash; sort_keys=true; separators=(&#x27;,&#x27;, &#x27;:&#x27;); UTF-8</dd>
+      <dt>Genesis</dt><dd class="hash">0000000000000000000000000000000000000000000000000000000000000000</dd>
+      <dt>Tip</dt><dd class="hash">3ddd388c344f6d838e27bac3bc66136c2b3f40ab921243b0d02d5b2b0ba37071</dd>
+      <dt>Entries</dt><dd>20</dd>
+    </dl>
+    <p class="note" style="margin-top:.7rem">Contributors never edit the chain. A pull request adds
+    one <code>ledger/pending/&lt;id&gt;.json</code>; after merge a workflow folds pending entries
+    onto the current tip one at a time, so parallel work never forks it.</p>
+  </div>
+</section>
+
+<section>
+  <h2 style="margin:.6rem 0 .2rem">20 entries, newest first</h2>
+  <p class="note" style="margin-bottom:.8rem">Credit rules: parents are real upstream ids, the AI
+  names itself, the human creator is accountable, and recorded use is never invented.</p>
+  <div class="chain"><article class="link" id="3ddd388c344f">
+  <div class="hd"><b>Variant of invoice-followup: plan before pressure</b>
+    <span class="pill">cell</span>
+    <span class="pill">variant</span></div>
+  <div class="meta"><code>variant-plan-before-pressure-e0bb1b9fc2</code> · 2026-11-12T17:41:00Z · built by
+    <b>Timmy Gack</b> · with Claude (Anthropic, Fable 5.2): proposed and wrote the change, using the version tools themselves</div>
+  <p style="margin:.5rem 0 .3rem">First shared variant, made end to end with version_start/edit/test/save/share. The final notice offers a payment plan instead of hinting at &#x27;further steps&#x27;. Wording proposed by Claude as a working example; 0 adopters; not promoted.</p>
+  <div class="meta">on <code>invoice-followup-v0.2</code>, <a href="../cells/variants/index.html"><code>variants</code></a></div>
+  <div class="meta hash">3ddd388c344f6d838e27bac3bc66136c2b3f40ab921243b0d02d5b2b0ba37071 ← ea405d362627d2fb861abc129226d55e712f1c1f1fac117ac388cc9fa5afb362</div>
+</article><article class="link" id="ea405d362627">
+  <div class="hd"><b>Variants: your own version of any tool, shareable, promotable</b>
+    <span class="pill">other</span>
+    <span class="pill">0.1.0</span></div>
+  <div class="meta"><a href="../cells/variants/index.html"><code>variants</code></a> · 2026-11-12T17:40:00Z · built by
+    <b>Timmy Gack</b> · with Claude (Anthropic, Fable 5.2): design, engine, tool-server integration, CI checks, promotion script, tests, docs</div>
+  <p style="margin:.5rem 0 .3rem">Timmy&#x27;s idea: speak a change to a tool, keep it under your own version control, share it, and let liked versions propagate as the original. A variant is one content-addressed file (base tool + changed files + the wish). Tool server v0.3 runs the person&#x27;s version in place of the original, re-fits it when the original changes, and falls back safely. Sharing goes through variants/shared with ledger credit; adoption is one file per GitHub account; at 30 independent adopters (ANALYST.md) promote_variant.py prepares a human-approved promotion. Also supports patches on pinned outside programs. Fold workflow now adds new dashboard files; the on-main stale check moved to the fold. uses=0.</p>
+  <div class="meta">on <a href="../cells/glean-mcp-front-door/index.html"><code>glean-mcp-front-door</code></a>, <code>small-business-core-v0.2</code>, <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a></div>
+  <div class="meta hash">ea405d362627d2fb861abc129226d55e712f1c1f1fac117ac388cc9fa5afb362 ← 1e65c16eaf9ea504b7b366a500393416ab90661c78355ea658015adce45cdeeb</div>
+</article><article class="link" id="1e65c16eaf9e">
+  <div class="hd"><b>Glean tool server v0.2: front door, public mode, hosted HTTP</b>
+    <span class="pill">other</span>
+    <span class="pill">0.2.0</span></div>
+  <div class="meta"><a href="../cells/glean-mcp-front-door/index.html"><code>glean-mcp-front-door</code></a> · 2026-11-06T23:30:00Z · built by
+    <b>Timmy Gack</b> · with Claude (Anthropic, Opus 5.5): do/call front door, public/local modes, Streamable HTTP transport, Dockerfile, tests</div>
+  <p style="margin:.5rem 0 .3rem">Step toward one URL anyone adds to their AI. do(request) finds the right tool from plain words (everyday-word map, honest &#x27;nothing does that yet&#x27;); call(name, arguments) runs any tool; --front-door lists only do/call/what_can_you_do so the commons can grow to thousands of cells. --public exposes only tools marked stateless (holds no one&#x27;s data) and still points people to local-only tools. Stdlib Streamable HTTP (POST /mcp, origin checks, health) and a Dockerfile; refuses to expose private books on a network address. Fixes search_cells passing the wrong shape to search.py, and a lock deadlock found by the new tests. Not yet hosted anywhere. uses=0.</p>
+  <div class="meta">on <a href="../cells/glean-mcp/index.html"><code>glean-mcp</code></a>, <a href="../cells/commons-catalog/index.html"><code>commons-catalog</code></a></div>
+  <div class="meta hash">1e65c16eaf9ea504b7b366a500393416ab90661c78355ea658015adce45cdeeb ← 522b7b85d82e6dd9a24d70017e2d428161a88007c0e1fb341261864cedc1ae39</div>
+</article><article class="link" id="522b7b85d82e">
+  <div class="hd"><b>Every contribution carries its credit (CI check)</b>
+    <span class="pill">other</span>
+    <span class="pill">0.1.0</span></div>
+  <div class="meta"><code>credit-check</code> · 2026-11-06T22:50:00Z · built by
+    <b>Timmy Gack</b> · with Claude (Anthropic, Opus 5.5): check_credit.py, tests, CI step, AGENTS.md rule</div>
+  <p style="margin:.5rem 0 .3rem">Root-cause fix for uncredited work (PR #7 merged with no ledger entry). CI now fails a PR that changes contribution paths without adding ledger/pending/&lt;id&gt;.json; docs and generated files exempt; maintainer &#x27;no-credit&#x27; label for trivial fixes. Implements whitepaper sec 4.3 and 3.4 as a gate, not a guideline.</p>
+  <div class="meta">on <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a>, <code>parallel-ledger-and-anchors</code></div>
+  <div class="meta hash">522b7b85d82e6dd9a24d70017e2d428161a88007c0e1fb341261864cedc1ae39 ← 32a7d5232e43ef0c8b897402e57f1951fac108a3d90412177a370d399f7289d8</div>
+</article><article class="link" id="32a7d5232e43">
+  <div class="hd"><b>Parallel builds without ledger forks, plus OpenTimestamps anchors</b>
+    <span class="pill">other</span>
+    <span class="pill">0.1.0</span></div>
+  <div class="meta"><code>parallel-ledger-and-anchors</code> · 2026-11-06T22:39:23Z · built by
+    <b>Timmy Gack</b> · with Cursor Agent: pending-entry ledger, fold workflow, validate_pending, OpenTimestamps anchoring (PR #7)</div>
+  <p style="margin:.5rem 0 .3rem">PR #7. Contributions add ledger/pending/&lt;id&gt;.json instead of editing the chain; after merge, fold-ledger.yml appends them in order with add_entry.py and rebuilds catalog and dashboard, so many agents can build in parallel without forking the ledger. anchor-timestamps.yml stamps ledger tip + commit with OpenTimestamps (Bitcoin). Credited retroactively by Claude at the maintainer&#x27;s request; the work and code are the Cursor Agent&#x27;s.</p>
+  <div class="meta">on <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a>, <a href="../cells/commons-dashboard/index.html"><code>commons-dashboard</code></a>, <a href="../cells/upstream-opentimestamps-client/index.html"><code>upstream-opentimestamps-client</code></a></div>
+  <div class="meta hash">32a7d5232e43ef0c8b897402e57f1951fac108a3d90412177a370d399f7289d8 ← d607a9749230cb4351831ddfe4178e4f35b855103708d0ddbb67c702fdca6fc6</div>
+</article><article class="link" id="d607a9749230">
+  <div class="hd"><b>Upstream: opentimestamps/opentimestamps-client</b>
+    <span class="pill">other</span>
+    <span class="pill">upstream-pointer-0.1</span></div>
+  <div class="meta"><a href="../cells/upstream-opentimestamps-client/index.html"><code>upstream-opentimestamps-client</code></a> · 2026-11-06T22:39:00Z · built by
+    <b>Peter Todd and the OpenTimestamps contributors</b> · with Claude (Anthropic, Opus 5.5): intake pointer and license check; no code copied</div>
+  <p style="margin:.5rem 0 .3rem">Import pointer only. Upstream https://github.com/opentimestamps/opentimestamps-client, LGPL-3.0-or-later, original author Peter Todd. Installed in CI as the ots CLI to anchor ledger tips; never imported or vendored. Credited retroactively: it arrived in PR #7 without a ledger entry.</p>
+  <div class="meta">on <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a></div>
+  <div class="meta hash">d607a9749230cb4351831ddfe4178e4f35b855103708d0ddbb67c702fdca6fc6 ← 3f490f327f60ab1ea8f5e4edbeca854d2bbb087aec92885707832e086cd8546e</div>
+</article><article class="link" id="3f490f327f60">
+  <div class="hd"><b>Glean Commons dashboard (built from the repo)</b>
+    <span class="pill">other</span>
+    <span class="pill">0.1.0</span></div>
+  <div class="meta"><a href="../cells/commons-dashboard/index.html"><code>commons-dashboard</code></a> · 2026-11-06T22:34:19Z · built by
+    <b>Timmy Gack</b> · with Claude (Anthropic, Opus 5.5): generator, page, CI wiring</div>
+  <p style="margin:.5rem 0 .3rem">scripts/build_dashboard.py turns commons.json, the ledger, every cells/*/tools.json and JOBS.md into dashboard/data/*.csv, data.json and a self-contained dashboard/index.html (no dependencies; opens anywhere; GitHub Pages ready). Deterministic; CI rebuilds it and fails if stale, so the dashboard changes with every merge. Shows job coverage, contribution chain, tools, integrity, registry. uses=0.</p>
+  <div class="meta">on <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a>, <a href="../cells/commons-catalog/index.html"><code>commons-catalog</code></a>, <a href="../cells/glean-mcp/index.html"><code>glean-mcp</code></a></div>
+  <div class="meta hash">3f490f327f60ab1ea8f5e4edbeca854d2bbb087aec92885707832e086cd8546e ← 404259c47ec197b569860f3bc15acdfe024f35dc5d8c69cae2f374885c0604f2</div>
+</article><article class="link" id="404259c47ec1">
+  <div class="hd"><b>Glean tool server (MCP): run your business by talking to any AI</b>
+    <span class="pill">other</span>
+    <span class="pill">0.1.0</span></div>
+  <div class="meta"><a href="../cells/glean-mcp/index.html"><code>glean-mcp</code></a> · 2026-11-06T22:08:20Z · built by
+    <b>Timmy Gack</b> · with Claude (Anthropic, Opus 5.5): server design, stdlib implementation, end-to-end test, docs</div>
+  <p style="margin:.5rem 0 .3rem">Stdlib stdio MCP server. Discovers every cells/*/tools.json (contract v1) so each new cell is callable on merge with no server change. Adds what_can_you_do, search_cells (commons-catalog), note_missing_capability (wishlist = build queue). Writes only to the owner&#x27;s local books via cell tools. Implements the open Model Context Protocol; no upstream code copied. Also adds cells/small-business-core/JOBS.md (job-function map). uses=0.</p>
+  <div class="meta">on <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a>, <a href="../cells/commons-catalog/index.html"><code>commons-catalog</code></a>, <code>small-business-core-v0.2</code></div>
+  <div class="meta hash">404259c47ec197b569860f3bc15acdfe024f35dc5d8c69cae2f374885c0604f2 ← b502e9e311dcb3eceaf7bf047f968703e8040cc5c95dfdb84fb612aa2c33d379</div>
+</article><article class="link" id="b502e9e311dc">
+  <div class="hd"><b>Invoice follow-up v0.2: callable tool on the shared books</b>
+    <span class="pill">cell</span>
+    <span class="pill">0.2.0</span></div>
+  <div class="meta"><code>invoice-followup-v0.2</code> · 2026-11-06T22:05:18Z · built by
+    <b>Timmy Gack</b> · with Claude (Anthropic, Opus 5.5): tools.py, tools.json</div>
+  <p style="margin:.5rem 0 .3rem">Adds draft_payment_reminders, which reads the shared books directly. Drafts only. uses=0.</p>
+  <div class="meta">on <a href="../cells/invoice-followup/index.html"><code>invoice-followup</code></a>, <code>small-business-core-v0.2</code></div>
+  <div class="meta hash">b502e9e311dcb3eceaf7bf047f968703e8040cc5c95dfdb84fb612aa2c33d379 ← 963a10e76860b8d3445125c0239f452aaf107b16758a811a6b855269ac8593a5</div>
+</article><article class="link" id="963a10e76860">
+  <div class="hd"><b>Small Business Core v0.2: callable tools</b>
+    <span class="pill">cell</span>
+    <span class="pill">0.2.0</span></div>
+  <div class="meta"><code>small-business-core-v0.2</code> · 2026-11-06T22:05:17Z · built by
+    <b>Timmy Gack</b> · with Claude (Anthropic, Opus 5.5): tools.py, tools.json contract, validated writes, git versioning, tests</div>
+  <p style="margin:.5rem 0 .3rem">12 callable tools declared in tools.json (contract v1) so any AI can run the books by conversation: status, lookups, add customer/offer/job, update job, invoice, record payment, history, undo. Fuzzy references; asks when ambiguous. Every write validated against the full books before saving; each save is a git commit (timestamped history + non-destructive undo). uses=0.</p>
+  <div class="meta">on <a href="../cells/small-business-core/index.html"><code>small-business-core</code></a></div>
+  <div class="meta hash">963a10e76860b8d3445125c0239f452aaf107b16758a811a6b855269ac8593a5 ← db67a08f8f893b50ac28dbf4c616df3709c3aae7633d52cd6b89d838e2620500</div>
+</article><article class="link" id="db67a08f8f89">
+  <div class="hd"><b>Small Business Core (the books)</b>
+    <span class="pill">cell</span>
+    <span class="pill">0.1.0</span></div>
+  <div class="meta"><a href="../cells/small-business-core/index.html"><code>small-business-core</code></a> · 2026-11-06T21:58:32Z · built by
+    <b>Timmy Gack</b> · with Claude (Anthropic, Opus 5.5): first-principles map, shared CSV schema, books.py, tests</div>
+  <p style="margin:.5rem 0 .3rem">Foundation for small-business cells: FIRST-PRINCIPLES.md maps the business loop (offer &gt; customer &gt; quote &gt; schedule &gt; work &gt; invoice &gt; paid &gt; books &gt; learn) as a build queue; schema.json defines one shared set of CSV books; books.py init/check/status/ar. ar export feeds invoice-followup (parent). Router returned BUILD. No upstream code copied. uses=0: no real-world use yet.</p>
+  <div class="meta">on <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a>, <a href="../cells/invoice-followup/index.html"><code>invoice-followup</code></a></div>
+  <div class="meta hash">db67a08f8f893b50ac28dbf4c616df3709c3aae7633d52cd6b89d838e2620500 ← b51858de6a14a5737a5504ee657222e48fa7e16e8ee00eee2b53e85398e2274a</div>
+</article><article class="link" id="b51858de6a14">
+  <div class="hd"><b>Invoice follow-up drafter</b>
+    <span class="pill">cell</span>
+    <span class="pill">0.1.0</span></div>
+  <div class="meta"><a href="../cells/invoice-followup/index.html"><code>invoice-followup</code></a> · 2026-11-06T21:31:24Z · built by
+    <b>Timmy Gack</b> · with Claude (Anthropic, Opus 5.5): cell design, stdlib script, tests</div>
+  <p style="margin:.5rem 0 .3rem">Child of cells/_template (cell-template has no ledger row; its entry_hash is glean-commons-repo). Router returned BUILD for invoice follow-up; no existing cell fit. Drafts tiered past-due reminders from a CSV; never sends. No upstream code copied. uses=0: no real-world use yet.</p>
+  <div class="meta">on <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a></div>
+  <div class="meta hash">b51858de6a14a5737a5504ee657222e48fa7e16e8ee00eee2b53e85398e2274a ← eff033544c26ee6a0dc6377f0c98b0ce5be2b93b919f4c6c1d53e5e6cd2c8fe3</div>
+</article><article class="link" id="eff033544c26">
+  <div class="hd"><b>Glean Router v0 (typed decision tree)</b>
+    <span class="pill">other</span>
+    <span class="pill">0.1.0</span></div>
+  <div class="meta"><a href="../cells/glean-router/index.html"><code>glean-router</code></a> · 2026-11-06T21:29:45Z · built by
+    <b>Timmy Gack (concept, inspired by TypeSafe Jev) + AI Co-Laborer</b> · with AI Co-Laborer (Grok Bot): router design and stdlib prototype; no upstream code copied</div>
+  <p style="margin:.5rem 0 .3rem">Jev / TypeSafe is credited as inspiration and no code is used. Pointer parents are aurelio-labs/semantic-router and 567-labs/instructor, both MIT. Stdlib decision tree over catalog.json; no upstream code copied.</p>
+  <div class="meta">on <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a>, <a href="../cells/upstream-aurelio-labs-semantic-router/index.html"><code>upstream-aurelio-labs-semantic-router</code></a>, <a href="../cells/upstream-567-labs-instructor/index.html"><code>upstream-567-labs-instructor</code></a></div>
+  <div class="meta hash">eff033544c26ee6a0dc6377f0c98b0ce5be2b93b919f4c6c1d53e5e6cd2c8fe3 ← 710283c3c66130a4dbc669cb2b3c06413df509fa379b8194d0f42552e98c92fc</div>
+</article><article class="link" id="710283c3c661">
+  <div class="hd"><b>Upstream: 567-labs/instructor (structured outputs)</b>
+    <span class="pill">other</span>
+    <span class="pill">upstream-pointer-0.1</span></div>
+  <div class="meta"><a href="../cells/upstream-567-labs-instructor/index.html"><code>upstream-567-labs-instructor</code></a> · 2026-11-06T21:29:45Z · built by
+    <b>567 Labs / Jason Liu (and contributors)</b> · with AI Co-Laborer (Grok Bot): intake research and pointer; no code copied</div>
+  <p style="margin:.5rem 0 .3rem">Import pointer only. Upstream https://github.com/567-labs/instructor, MIT, Copyright (c) 2023 Jason Liu. Secondary parent of Glean Router for typed schemas. No code copied.</p>
+  <div class="meta">on <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a></div>
+  <div class="meta hash">710283c3c66130a4dbc669cb2b3c06413df509fa379b8194d0f42552e98c92fc ← c7f6933c39244e6eb132ac17c5502c5b8e693a1d9f3d12810502ee9ddba4013f</div>
+</article><article class="link" id="c7f6933c3924">
+  <div class="hd"><b>Upstream: Aurelio Labs semantic-router</b>
+    <span class="pill">other</span>
+    <span class="pill">upstream-pointer-0.1</span></div>
+  <div class="meta"><a href="../cells/upstream-aurelio-labs-semantic-router/index.html"><code>upstream-aurelio-labs-semantic-router</code></a> · 2026-11-06T21:29:45Z · built by
+    <b>Aurelio Labs / Aurelio AI</b> · with AI Co-Laborer (Grok Bot): intake research and pointer; no code copied</div>
+  <p style="margin:.5rem 0 .3rem">Import pointer only. Upstream https://github.com/aurelio-labs/semantic-router, MIT, Copyright (c) 2026 Aurelio AI. Primary parent of Glean Router. No code copied.</p>
+  <div class="meta">on <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a></div>
+  <div class="meta hash">c7f6933c39244e6eb132ac17c5502c5b8e693a1d9f3d12810502ee9ddba4013f ← 7318c26003f8ffe0f218f867f432d3cda0b4b759402e3fc349b3a1facb7c9199</div>
+</article><article class="link" id="7318c26003f8">
+  <div class="hd"><b>Searchable catalog + llms.txt (find before you build)</b>
+    <span class="pill">other</span>
+    <span class="pill">0.1.0</span></div>
+  <div class="meta"><a href="../cells/commons-catalog/index.html"><code>commons-catalog</code></a> · 2026-11-06T21:19:18Z · built by
+    <b>Timmy Gack (vision) + AI Co-Laborer</b> · with AI Co-Laborer (Grok Bot): catalog, search CLI, and llms.txt</div>
+  <p style="margin:.5rem 0 .3rem">Searchable catalog of every commons project so people and agents can find the best proven cell before building a new one.</p>
+  <div class="meta">on <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a></div>
+  <div class="meta hash">7318c26003f8ffe0f218f867f432d3cda0b4b759402e3fc349b3a1facb7c9199 ← 2e60ab21283e9fb1b11da565a956f0dea4291e2499f7f466534f9857eb565a9e</div>
+</article><article class="link" id="2e60ab21283e">
+  <div class="hd"><b>Upstream: Forward-Future/loopy (Loop Library + Loopy skill)</b>
+    <span class="pill">other</span>
+    <span class="pill">upstream-pointer-0.1</span></div>
+  <div class="meta"><a href="../cells/upstream-forward-future-loopy/index.html"><code>upstream-forward-future-loopy</code></a> · 2026-11-06T21:06:59Z · built by
+    <b>Forward Future (Matthew Berman / @mberman84 et al.)</b> · with AI Co-Laborer (Grok Bot): intake research and pointer; no code copied</div>
+  <p style="margin:.5rem 0 .3rem">Import pointer only. Upstream https://github.com/Forward-Future/loopy, MIT, Copyright (c) 2026 Forward Future. First Glean Commons import-with-ancestry test.</p>
+  <div class="meta">on <a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a></div>
+  <div class="meta hash">2e60ab21283e9fb1b11da565a956f0dea4291e2499f7f466534f9857eb565a9e ← 6b5504ba594be6d205380d75d55c7084fcd9bae7ee23793dae6762d3a199a799</div>
+</article><article class="link" id="6b5504ba594b">
+  <div class="hd"><b>Glean System vision explainer video pipeline</b>
+    <span class="pill">video</span>
+    <span class="pill">0.1.0-wip</span></div>
+  <div class="meta"><a href="../cells/vision-explainer-video/index.html"><code>vision-explainer-video</code></a> · 2026-11-06T00:00:00Z · built by
+    <b>Timmy Gack</b> · with AI Co-Laborer (Grok Bot)</div>
+  <p style="margin:.5rem 0 .3rem">Code-based Remotion pipeline for a vision explainer. Built from the whitepaper; lands in video/ when finished. Free/open-source tools preferred.</p>
+  <div class="meta">on <a href="../cells/whitepaper-v1.0/index.html"><code>whitepaper-v1.0</code></a></div>
+  <div class="meta hash">6b5504ba594be6d205380d75d55c7084fcd9bae7ee23793dae6762d3a199a799 ← 6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c</div>
+</article><article class="link" id="6ebad274ab4c">
+  <div class="hd"><b>Glean Commons repository</b>
+    <span class="pill">repo</span>
+    <span class="pill">0.1.0</span></div>
+  <div class="meta"><a href="../cells/glean-commons-repo/index.html"><code>glean-commons-repo</code></a> · 2026-11-06T00:00:00Z · built by
+    <b>Timmy Gack</b> · with AI Co-Laborer (Grok Bot)</div>
+  <p style="margin:.5rem 0 .3rem">Public open-source home of the commons: whitepaper, ledger, cells, and contribution chain. Seed draft prepared for Timmy review before first push.</p>
+  <div class="meta">on <a href="../cells/whitepaper-v1.0/index.html"><code>whitepaper-v1.0</code></a></div>
+  <div class="meta hash">6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c ← b437b40f9254bed6920a2535febac5eff11738ec61833507f03e3db9d096b58c</div>
+</article><article class="link" id="b437b40f9254">
+  <div class="hd"><b>The Glean System Whitepaper (Draft 1.0)</b>
+    <span class="pill">whitepaper</span>
+    <span class="pill">1.0</span></div>
+  <div class="meta"><a href="../cells/whitepaper-v1.0/index.html"><code>whitepaper-v1.0</code></a> · 2025-01-01T00:00:00Z · built by
+    <b>Timmy Gack</b></div>
+  <p style="margin:.5rem 0 .3rem">Root contribution. Visionary framework for a human-centered, AI-augmented, decentralized economy powered by Proof of Use.</p>
+  <div class="meta">on <span class="muted">genesis</span></div>
+  <div class="meta hash">b437b40f9254bed6920a2535febac5eff11738ec61833507f03e3db9d096b58c ← 0000000000000000000000000000000000000000000000000000000000000000</div>
+</article></div>
+</section>
+
+<section class="card">
+  <h2>Read it as data</h2>
+  <p><a href="../contributions.json">contributions.json</a> is the whole chain, served from this
+  site. Verify it yourself against the repo — the point of a hash chain is that you do not have to
+  trust this page.</p>
+</section>
+
+</main>
+<footer>
+  <div class="in">
+    <div class="row">
+      <span>Chain verified · 20 entries · tip <code>3ddd388c344f</code></span>
+    </div>
+    <div class="row">
+      <a href="https://github.com/pistoljosh-ai/Glean-Commons">Repository</a>
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../catalog.json">catalog.json</a>
+      <a href="../commons.json">commons.json</a>
+      <a href="../contributions.json">ledger</a>
+    </div>
+    <p>Code Apache-2.0. Whitepaper, docs and media CC BY-SA 4.0. The Glean System, Draft 1.0 (2025) by Timmy Gack.</p>
+    <p>Built from the repository by <code>scripts/build_site.py</code>. Nothing on this page is tracked and no third-party resource is loaded.</p>
+  </div>
+</footer>
+</body>
+</html>

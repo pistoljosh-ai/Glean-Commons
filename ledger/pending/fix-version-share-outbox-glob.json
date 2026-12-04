@@ -1,0 +1,15 @@
+{
+  "id": "fix-version-share-outbox-glob",
+  "title": "Make the share-and-adopt test pick the variant, not the credit draft",
+  "type": "other",
+  "creator": "Timmy Gack",
+  "ai_assist": "Claude (Anthropic, Opus 5): found it while verifying a change, diagnosed and fixed it, in the maintainer's session",
+  "parents": [
+    "variants"
+  ],
+  "created": "2026-12-04T23:56:46Z",
+  "version": "0.1.1",
+  "commit": "",
+  "uses": 0,
+  "notes": "version_share writes two files into outbox: <id>.json (the variant) and <id>.ledger.json (a draft credit entry). mcp/test_versions.py globbed warm-sign-off-*.json, which matches both, and took whichever the filesystem listed first. Where that was the credit draft the test adopted a file with no format, name, wish, author, base or kind, and version_adopt rightly refused it. The tools were never wrong; the test was order-dependent. It now matches the variant alone. Verified failing on a clean main and passing after, on Python 3.12 and 3.14."
+}

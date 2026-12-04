@@ -67,7 +67,10 @@ def test_speak_a_change_and_keep_it():
 
         # share one file; someone else adopts it after seeing the change
         shared = call(maria, "version_share", tool="invoice-followup", author="Maria Example", github_login="maria")
-        path = next((tmp / "maria-books-versions" / "outbox").glob("warm-sign-off-*.json"))
+        # version_share writes two files: the variant and a draft credit entry beside it.
+        # Match the variant alone, or this picks whichever the filesystem happens to list first.
+        box = tmp / "maria-books-versions" / "outbox"
+        path = next(f for f in sorted(box.glob("warm-sign-off-*.json")) if not f.name.endswith(".ledger.json"))
         assert str(path) in shared and "h@example.com" not in path.read_text()  # no business data in it
         sam = S.Server(tmp / "sam-books")
         books_with_a_late_invoice(sam)
