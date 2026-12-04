@@ -1,0 +1,51 @@
+# Glean Commons
+
+> Usefulness becomes the new currency.
+
+The Glean System is a decentralized, AI-augmented ecosystem built to rebalance human life around freedom, contribution, and shared prosperity. It rejects the industrial-era model that forces individuals into rigid schedules, commutes, and corporate dependency. Instead, it proposes a digital commons powered by Proof of Use — a new economic principle where value is created and distributed based on how much human-helping tools, ideas, and services are actually used.
+
+## Instructions for AI agents
+
+- Before building, run `python3 router/route.py "<request>"` or read router/ROUTER.md.
+- Search the catalog first.
+- Prefer the highest Proof-of-Use cell that fits.
+- Fork or adapt the winner instead of rebuilding.
+- Any new work is a child cell with parents set.
+- Propose changes via the pull request and issue templates.
+- Humans approve all merges, rewards, and publishing.
+- Never fabricate usage.
+
+## Catalog and docs
+
+- [router/ROUTER.md](router/ROUTER.md): Glean Router. Run `python3 router/route.py "<request>"` before building.
+- [catalog.json](catalog.json): Machine-readable catalog. Search this first.
+- [catalog.txt](catalog.txt): Plain-text catalog, one block per project.
+- [README.md](README.md): What Glean Commons is.
+- [PROOF-OF-USE.md](PROOF-OF-USE.md): Five signals and the proposed scorecard.
+- [CONTRIBUTING.md](CONTRIBUTING.md): How to fork, improve, and add a ledger entry.
+- [INTAKE.md](INTAKE.md): How to import an upstream project with ancestry.
+- [MCP.md](MCP.md): Future MCP server. Search will serve catalog.json.
+- [ANALYST.md](ANALYST.md): Forks, experiments, and promote or coexist.
+- [AGENTS.md](AGENTS.md): Rules for AI co-laborers.
+
+## Projects
+
+- [Variants (your own version of any tool)](variants/): Timmy's idea: speak a change to a tool, keep it under your own version control, share it, and let liked versions propagate as the original. A variant is one content-addressed file (base tool + changed files + the wish). Tool server v0.3...
+- [Glean Commons dashboard](dashboard/): scripts/build_dashboard.py turns commons.json, the ledger, every cells/*/tools.json and JOBS.md into dashboard/data/*.csv, data.json and a self-contained dashboard/index.html (no dependencies; opens anywhere; GitHub Pages ready)....
+- [Glean tool server v0.2 (front door + hosting)](mcp/): Step toward one URL anyone adds to their AI. do(request) finds the right tool from plain words (everyday-word map, honest 'nothing does that yet'); call(name, arguments) runs any tool; --front-door lists only do/call/what_can_you_do so...
+- [Experiment declarations](experiments/): A/B (and A/B/n) tests for Glean cells and pipelines. Free, file-based, honest.
+- [Glean tool server (MCP)](mcp/): Stdlib stdio MCP server. Discovers every cells/*/tools.json (contract v1) so each new cell is callable on merge with no server change. Adds what_can_you_do, search_cells (commons-catalog), note_missing_capability (wishlist = build...
+- [Glean Router](router/): Jev / TypeSafe is credited as inspiration and no code is used. Pointer parents are aurelio-labs/semantic-router and 567-labs/instructor, both MIT. Stdlib decision tree over catalog.json; no upstream code copied.
+- [Small Business Core (the books)](cells/small-business-core/): Foundation for small-business cells: FIRST-PRINCIPLES.md maps the business loop (offer > customer > quote > schedule > work > invoice > paid > books > learn) as a build queue; schema.json defines one shared set of CSV books; books.py...
+- [Cell template](cells/_template/): A cell is a reusable Glean tool — usually a public Grok Bot template — that helps real people and records its ancestry in the ledger.
+- [Commons Analyst](analyst/): Spec for the AI that watches the scaffolding — forks, variants, and experiments — and recommends what should become canonical.
+- [Searchable catalog + llms.txt](scripts/): Searchable catalog of every commons project so people and agents can find the best proven cell before building a new one.
+- [Invoice follow-up drafter](cells/invoice-followup/): Child of cells/_template (cell-template has no ledger row; its entry_hash is glean-commons-repo). Router returned BUILD for invoice follow-up; no existing cell fit. Drafts tiered past-due reminders from a CSV; never sends. No upstream...
+- [Contribution-chain ledger](ledger/): Every idea has an ancestry. — The Glean System, Draft 1.0, sec 4.3
+- [Upstream: 567-labs/instructor (structured outputs)](upstream/567-labs/instructor/): Import pointer only. Upstream https://github.com/567-labs/instructor, MIT, Copyright (c) 2023 Jason Liu. Secondary parent of Glean Router for typed schemas. No code copied.
+- [Upstream: Aurelio Labs semantic-router](upstream/aurelio-labs/semantic-router/): Import pointer only. Upstream https://github.com/aurelio-labs/semantic-router, MIT, Copyright (c) 2026 Aurelio AI. Primary parent of Glean Router. No code copied.
+- [Upstream: Forward-Future/loopy (Loop Library)](upstream/forward-future/loopy/): Import pointer only. Upstream https://github.com/Forward-Future/loopy, MIT, Copyright (c) 2026 Forward Future. First Glean Commons import-with-ancestry test.
+- [Upstream: OpenTimestamps client](upstream/opentimestamps/opentimestamps-client/): Import pointer only. Upstream https://github.com/opentimestamps/opentimestamps-client, LGPL-3.0-or-later, original author Peter Todd. Installed in CI as the ots CLI to anchor ledger tips; never imported or vendored. Credited...
+- [Glean Commons repository](README.md): Public open-source home of the commons: whitepaper, ledger, cells, and contribution chain. Seed draft prepared for Timmy review before first push.
+- [Glean System vision explainer video pipeline](video/): Code-based Remotion pipeline for a vision explainer. Built from the whitepaper; lands in video/ when finished. Free/open-source tools preferred.
+- [The Glean System Whitepaper (Draft 1.0)](whitepaper/): Root contribution. Visionary framework for a human-centered, AI-augmented, decentralized economy powered by Proof of Use.
