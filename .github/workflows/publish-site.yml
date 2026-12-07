@@ -7,6 +7,12 @@ name: Publish site
 on:
   push:
     branches: [main]
+  # The fold commits the rebuilt catalog and dashboard with GITHUB_TOKEN, and a push
+  # made with that token raises no push event. Without this the deploy never sees the
+  # fold's commit and the site sits one fold behind main forever.
+  workflow_run:
+    workflows: ["Fold ledger"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -23,6 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # workflow_run starts from the default branch; take its current tip
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
