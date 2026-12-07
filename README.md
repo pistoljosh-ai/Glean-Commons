@@ -6,6 +6,8 @@ This repository is the open home of **The Glean System** — Draft 1.0 (2025) by
 
 **Usefulness becomes the new currency.**
 
+**The commons is online at [pistoljosh-ai.github.io/Glean-Commons](https://pistoljosh-ai.github.io/Glean-Commons/)** — the catalog, a page per project with its ancestry and the exact files to change, every callable tool, the contribution chain, and the whitepaper. `llms.txt`, `catalog.json`, `commons.json` and `contributions.json` are served there too, so an agent can fetch them over HTTP. The site is generated from this repo and redeployed on every merge; it is built by [`scripts/build_site.py`](scripts/build_site.py) ([how to change it](site/README.md)).
+
 ## Start here
 
 **[`commons.json`](commons.json)** is the registry of every project and cell in this repo. Open it first. Each entry tells you:

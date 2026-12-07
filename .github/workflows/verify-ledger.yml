@@ -35,6 +35,13 @@ jobs:
           python3 scripts/build_catalog.py
           python3 scripts/build_dashboard.py
           echo "The fold workflow rebuilds and commits these on every push to main, so a merge that changes them (an adoption record, a docs edit) never leaves main stale or red."
+      - name: Public site still builds, and twice over gives the same bytes
+        run: |
+          python3 scripts/build_site.py --out /tmp/site-a
+          python3 scripts/build_site.py --out /tmp/site-b
+          diff -r /tmp/site-a /tmp/site-b
+          echo "The site is generated from the repo, so a change that would break it fails here."
+
       - name: Test catalog search
         run: python3 tests/test_catalog.py
       - name: Test Glean Router

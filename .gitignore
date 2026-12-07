@@ -38,3 +38,6 @@ coverage/
 # OpenTimestamps upgrade leftovers (the .ots proof itself is committed)
 *.ots.bak
 anchors/**/*.bak
+
+# The public site is generated; the Pages workflow builds and deploys it.
+site/public/

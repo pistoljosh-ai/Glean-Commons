@@ -1,0 +1,17 @@
+{
+  "id": "commons-site",
+  "title": "A public address for the commons: generated site on GitHub Pages",
+  "type": "cell",
+  "creator": "Timmy Gack",
+  "ai_assist": "Claude (Anthropic, Opus 5): designed and wrote scripts/build_site.py, site/template.html and the Pages workflow, in the maintainer's session",
+  "parents": [
+    "glean-commons-repo",
+    "commons-catalog",
+    "commons-dashboard"
+  ],
+  "created": "2026-12-04T23:52:52Z",
+  "version": "0.1.0",
+  "commit": "",
+  "uses": 0,
+  "notes": "Builds the commons into a static site: the catalog, one page per project with ancestry and how_to_change, every callable tool with its schema, the hash-linked ledger with its integrity report, the whitepaper, and the generated files served over HTTP for agents. Deterministic and stdlib only; CI builds it twice and diffs. No figure is hand-written: every number comes from commons.json, catalog.json, the ledger or cells/*/tools.json. Nothing generated is committed."
+}
