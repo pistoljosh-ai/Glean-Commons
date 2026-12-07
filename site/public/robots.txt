@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# Agents: read llms.txt first. Search the commons before you build.
-Sitemap: https://pistoljosh-ai.github.io/Glean-Commons/sitemap.xml

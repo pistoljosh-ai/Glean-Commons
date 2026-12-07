@@ -35,7 +35,10 @@ jobs:
         run: python3 ledger/verify.py
       - name: Commit fold, catalog, and dashboard
         run: |
-          git add -u -- ledger registry commons.json catalog.json catalog.txt llms.txt cells dashboard
+          # Stage every tracked file the fold touched. A path list here silently drops
+          # the manifest of any project outside it, which leaves commons.json holding
+          # an entry_hash its manifest does not have and verify.py failing on main.
+          git add -u
           git add -- dashboard  # new generated files too (e.g. a new dataset)
           if git diff --cached --quiet; then
             echo "Nothing to commit."
