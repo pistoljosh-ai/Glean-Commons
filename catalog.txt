@@ -1,6 +1,6 @@
 # Glean Commons catalog
 # schema_version=1
-# ledger_tip=30c6f0044440c22fc064f2383b9fb65b4cb04dfb738c73a65bab56353bd94ce6
+# ledger_tip=6df6e26dc87f716ae1695f17cec91e0aaa76563cad0524de6096552b0ee4c3d2
 # commons_sha256=92ad9f052495dad71e51d8048c65d1d0782a4840ed6ccf2ac22bb5590321af3b
 # order: measured_before_unmeasured, pou_score_desc, uses_desc, ancestry_depth_desc, id_asc
 
