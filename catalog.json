@@ -1,7 +1,7 @@
 {
   "generated_from": {
-    "commons_sha256": "d5fef377bde3c6bf36ae38400aaff73e5f45961c143e592d80d2b63c0aa6544a",
-    "ledger_tip": "3ddd388c344f6d838e27bac3bc66136c2b3f40ab921243b0d02d5b2b0ba37071"
+    "commons_sha256": "92ad9f052495dad71e51d8048c65d1d0782a4840ed6ccf2ac22bb5590321af3b",
+    "ledger_tip": "7ae8647213c2bf5ae9e92e506f8d5b1599e3b0b37708af32b1c5b5a4263acff7"
   },
   "order": [
     "measured_before_unmeasured",
@@ -11,6 +11,62 @@
     "id_asc"
   ],
   "projects": [
+    {
+      "ancestry": [
+        "glean-commons-repo",
+        "whitepaper-v1.0",
+        "commons-catalog",
+        "commons-dashboard",
+        "glean-mcp",
+        "small-business-core-v0.2"
+      ],
+      "canonical_version": "0.1.0",
+      "children": [],
+      "entry_hash": "1e673f846c63f01bc3efeadb347b2c02c05502b72fd20206c1d19d289c765252",
+      "how_to_change": {
+        "edit": [
+          "scripts/build_site.py",
+          "site/template.html",
+          "site/cell.json",
+          "site/README.md",
+          ".github/workflows/publish-site.yml"
+        ],
+        "labels": [
+          "project:commons-site",
+          "type:tool"
+        ],
+        "note": "Edit the generator and the template, never site/public/, which is generated and git-ignored. Output must stay deterministic: CI builds it twice and diffs. Stdlib only, no wall-clock, and no third-party script, font or asset may be loaded by the page. Every figure on the site must come from commons.json, catalog.json, the ledger or cells/*/tools.json, never from a hand-written number."
+      },
+      "id": "commons-site",
+      "name": "Glean Commons public site",
+      "parents": [
+        "glean-commons-repo",
+        "commons-catalog",
+        "commons-dashboard"
+      ],
+      "path": "site/",
+      "pou": {
+        "components": null,
+        "reason": "no usage data yet",
+        "score": null
+      },
+      "status": "active",
+      "summary": "Builds the commons into a static site: the catalog, one page per project with ancestry and how_to_change, every callable tool with its schema, the hash-linked ledger with its integrity report, the whitepaper, and the generated files...",
+      "tags": [
+        "site",
+        "website",
+        "pages",
+        "catalog",
+        "ledger",
+        "front-door",
+        "agents"
+      ],
+      "type": "tool",
+      "upstream": null,
+      "uses": 0,
+      "variants": [],
+      "when_to_use": "Use when the commons needs a public address a person or an agent can open: the catalog, one page per project with its ancestry and the exact files to change, every callable tool, the contribution chain, the whitepaper, and the generated..."
+    },
     {
       "ancestry": [
         "glean-mcp-front-door",
@@ -81,7 +137,9 @@
         "small-business-core-v0.2"
       ],
       "canonical_version": "0.1.0",
-      "children": [],
+      "children": [
+        "commons-site"
+      ],
       "entry_hash": "3f490f327f60ab1ea8f5e4edbeca854d2bbb087aec92885707832e086cd8546e",
       "how_to_change": {
         "edit": [
@@ -512,6 +570,7 @@
       "canonical_version": "0.1.0",
       "children": [
         "commons-dashboard",
+        "commons-site",
         "glean-mcp",
         "glean-mcp-front-door"
       ],
@@ -872,6 +931,7 @@
         "commons-analyst",
         "commons-catalog",
         "commons-dashboard",
+        "commons-site",
         "glean-mcp",
         "glean-router",
         "invoice-followup",

@@ -2,12 +2,12 @@
  "integrity": [
   {
    "check": "Ledger hash chain",
-   "detail": "20 entries; tip 3ddd388c344f",
+   "detail": "22 entries; tip 7ae8647213c2",
    "result": "verified"
   },
   {
    "check": "Registry matches manifests",
-   "detail": "19 projects agree",
+   "detail": "20 projects agree",
    "result": "verified"
   }
  ],
@@ -365,6 +365,34 @@
    "type": "cell",
    "uses": 0,
    "version": "variant"
+  },
+  {
+   "agent": "Claude",
+   "created": "2026-12-04T23:52:52Z",
+   "creator": "Timmy Gack",
+   "hash": "1e673f846c63",
+   "id": "commons-site",
+   "parents": "glean-commons-repo|commons-catalog|commons-dashboard",
+   "prev": "3ddd388c344f",
+   "seq": 21,
+   "title": "A public address for the commons: generated site on GitHub Pages",
+   "type": "cell",
+   "uses": 0,
+   "version": "0.1.0"
+  },
+  {
+   "agent": "Claude",
+   "created": "2026-12-04T23:56:46Z",
+   "creator": "Timmy Gack",
+   "hash": "7ae8647213c2",
+   "id": "fix-version-share-outbox-glob",
+   "parents": "variants",
+   "prev": "1e673f846c63",
+   "seq": 22,
+   "title": "Make the share-and-adopt test pick the variant, not the credit draft",
+   "type": "other",
+   "uses": 0,
+   "version": "0.1.1"
   }
  ],
  "projects": [
@@ -576,15 +604,26 @@
    "type": "tool",
    "uses": 0,
    "version": "0.1.0"
+  },
+  {
+   "id": "commons-site",
+   "name": "Glean Commons public site",
+   "parents": 3,
+   "path": "site/",
+   "status": "active",
+   "tools": 0,
+   "type": "tool",
+   "uses": 0,
+   "version": "0.1.0"
   }
  ],
  "summary": [
   {
-   "entries": 20,
+   "entries": 22,
    "jobs_built": 6,
    "jobs_total": 12,
-   "ledger_tip": "3ddd388c344f",
-   "projects": 19,
+   "ledger_tip": "7ae8647213c2",
+   "projects": 20,
    "shared_versions": 1,
    "tools": 28,
    "uses": 0

@@ -1,8 +1,27 @@
 # Glean Commons catalog
 # schema_version=1
-# ledger_tip=3ddd388c344f6d838e27bac3bc66136c2b3f40ab921243b0d02d5b2b0ba37071
-# commons_sha256=d5fef377bde3c6bf36ae38400aaff73e5f45961c143e592d80d2b63c0aa6544a
+# ledger_tip=7ae8647213c2bf5ae9e92e506f8d5b1599e3b0b37708af32b1c5b5a4263acff7
+# commons_sha256=92ad9f052495dad71e51d8048c65d1d0782a4840ed6ccf2ac22bb5590321af3b
 # order: measured_before_unmeasured, pou_score_desc, uses_desc, ancestry_depth_desc, id_asc
+
+id: commons-site
+name: Glean Commons public site
+type: tool
+status: active
+summary: Builds the commons into a static site: the catalog, one page per project with ancestry and how_to_change, every callable tool with its schema, the hash-linked ledger with its integrity report, the whitepaper, and the generated files...
+tags: site, website, pages, catalog, ledger, front-door, agents
+path: site/
+upstream: none
+parents: glean-commons-repo, commons-catalog, commons-dashboard
+ancestry: glean-commons-repo, whitepaper-v1.0, commons-catalog, commons-dashboard, glean-mcp, small-business-core-v0.2
+children: none
+canonical_version: 0.1.0
+variants: []
+entry_hash: 1e673f846c63f01bc3efeadb347b2c02c05502b72fd20206c1d19d289c765252
+uses: 0
+pou: null — no usage data yet
+how_to_change: {"edit": ["scripts/build_site.py", "site/template.html", "site/cell.json", "site/README.md", ".github/workflows/publish-site.yml"], "labels": ["project:commons-site", "type:tool"], "note": "Edit the generator and the template, never site/public/, which is generated and git-ignored. Output must stay deterministic: CI builds it twice and diffs. Stdlib only, no wall-clock, and no third-party script, font or asset may be loaded by the page. Every figure on the site must come from commons.json, catalog.json, the ledger or cells/*/tools.json, never from a hand-written number."}
+when_to_use: Use when the commons needs a public address a person or an agent can open: the catalog, one page per project with its ancestry and the exact files to change, every callable tool, the contribution chain, the whitepaper, and the generated...
 
 id: variants
 name: Variants (your own version of any tool)
@@ -33,7 +52,7 @@ path: dashboard/
 upstream: none
 parents: glean-commons-repo, commons-catalog, glean-mcp
 ancestry: glean-commons-repo, whitepaper-v1.0, commons-catalog, glean-mcp, small-business-core-v0.2
-children: none
+children: commons-site
 canonical_version: 0.1.0
 variants: []
 entry_hash: 3f490f327f60ab1ea8f5e4edbeca854d2bbb087aec92885707832e086cd8546e
@@ -185,7 +204,7 @@ path: scripts/
 upstream: none
 parents: glean-commons-repo
 ancestry: glean-commons-repo, whitepaper-v1.0
-children: commons-dashboard, glean-mcp, glean-mcp-front-door
+children: commons-dashboard, commons-site, glean-mcp, glean-mcp-front-door
 canonical_version: 0.1.0
 variants: []
 entry_hash: 7318c26003f8ffe0f218f867f432d3cda0b4b759402e3fc349b3a1facb7c9199
@@ -318,7 +337,7 @@ path: .
 upstream: none
 parents: whitepaper-v1.0
 ancestry: whitepaper-v1.0
-children: cell-template, commons-analyst, commons-catalog, commons-dashboard, glean-mcp, glean-router, invoice-followup, ledger, small-business-core, upstream-567-labs-instructor, upstream-aurelio-labs-semantic-router, upstream-forward-future-loopy, upstream-opentimestamps-client, variants
+children: cell-template, commons-analyst, commons-catalog, commons-dashboard, commons-site, glean-mcp, glean-router, invoice-followup, ledger, small-business-core, upstream-567-labs-instructor, upstream-aurelio-labs-semantic-router, upstream-forward-future-loopy, upstream-opentimestamps-client, variants
 canonical_version: 0.1.0
 variants: [{"id": "main", "parent": null, "path": ".", "status": "canonical"}]
 entry_hash: 6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c

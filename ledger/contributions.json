@@ -4,7 +4,7 @@
   "hash_alg": "sha256",
   "canonical": "JSON object excluding entry_hash; sort_keys=true; separators=(',', ':'); UTF-8",
   "genesis_prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-  "tip_hash": "3ddd388c344f6d838e27bac3bc66136c2b3f40ab921243b0d02d5b2b0ba37071",
+  "tip_hash": "7ae8647213c2bf5ae9e92e506f8d5b1599e3b0b37708af32b1c5b5a4263acff7",
   "entries": [
     {
       "id": "whitepaper-v1.0",
@@ -431,6 +431,50 @@
       "notes": "First shared variant, made end to end with version_start/edit/test/save/share. The final notice offers a payment plan instead of hinting at 'further steps'. Wording proposed by Claude as a working example; 0 adopters; not promoted.",
       "prev_hash": "ea405d362627d2fb861abc129226d55e712f1c1f1fac117ac388cc9fa5afb362",
       "entry_hash": "3ddd388c344f6d838e27bac3bc66136c2b3f40ab921243b0d02d5b2b0ba37071"
+    },
+    {
+      "id": "commons-site",
+      "title": "A public address for the commons: generated site on GitHub Pages",
+      "type": "cell",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Opus 5): designed and wrote scripts/build_site.py, site/template.html and the Pages workflow, in the maintainer's session",
+      "parents": [
+        "glean-commons-repo",
+        "commons-catalog",
+        "commons-dashboard"
+      ],
+      "parent_hashes": [
+        "6ebad274ab4cd321c242b4fbaaf58ec3da693a0567c9a0b99ad98a4d97fe350c",
+        "7318c26003f8ffe0f218f867f432d3cda0b4b759402e3fc349b3a1facb7c9199",
+        "3f490f327f60ab1ea8f5e4edbeca854d2bbb087aec92885707832e086cd8546e"
+      ],
+      "created": "2026-12-04T23:52:52Z",
+      "version": "0.1.0",
+      "commit": "",
+      "uses": 0,
+      "notes": "Builds the commons into a static site: the catalog, one page per project with ancestry and how_to_change, every callable tool with its schema, the hash-linked ledger with its integrity report, the whitepaper, and the generated files served over HTTP for agents. Deterministic and stdlib only; CI builds it twice and diffs. No figure is hand-written: every number comes from commons.json, catalog.json, the ledger or cells/*/tools.json. Nothing generated is committed.",
+      "prev_hash": "3ddd388c344f6d838e27bac3bc66136c2b3f40ab921243b0d02d5b2b0ba37071",
+      "entry_hash": "1e673f846c63f01bc3efeadb347b2c02c05502b72fd20206c1d19d289c765252"
+    },
+    {
+      "id": "fix-version-share-outbox-glob",
+      "title": "Make the share-and-adopt test pick the variant, not the credit draft",
+      "type": "other",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Opus 5): found it while verifying a change, diagnosed and fixed it, in the maintainer's session",
+      "parents": [
+        "variants"
+      ],
+      "parent_hashes": [
+        "ea405d362627d2fb861abc129226d55e712f1c1f1fac117ac388cc9fa5afb362"
+      ],
+      "created": "2026-12-04T23:56:46Z",
+      "version": "0.1.1",
+      "commit": "",
+      "uses": 0,
+      "notes": "version_share writes two files into outbox: <id>.json (the variant) and <id>.ledger.json (a draft credit entry). mcp/test_versions.py globbed warm-sign-off-*.json, which matches both, and took whichever the filesystem listed first. Where that was the credit draft the test adopted a file with no format, name, wish, author, base or kind, and version_adopt rightly refused it. The tools were never wrong; the test was order-dependent. It now matches the variant alone. Verified failing on a clean main and passing after, on Python 3.12 and 3.14.",
+      "prev_hash": "1e673f846c63f01bc3efeadb347b2c02c05502b72fd20206c1d19d289c765252",
+      "entry_hash": "7ae8647213c2bf5ae9e92e506f8d5b1599e3b0b37708af32b1c5b5a4263acff7"
     }
   ]
 }
