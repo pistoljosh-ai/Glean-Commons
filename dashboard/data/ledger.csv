@@ -21,3 +21,4 @@ seq,id,title,type,creator,agent,parents,created,version,uses,hash,prev
 20,variant-plan-before-pressure-e0bb1b9fc2,Variant of invoice-followup: plan before pressure,cell,Timmy Gack,Claude,invoice-followup-v0.2|variants,2026-11-12T17:41:00Z,variant,0,3ddd388c344f,ea405d362627
 21,commons-site,A public address for the commons: generated site on GitHub Pages,cell,Timmy Gack,Claude,glean-commons-repo|commons-catalog|commons-dashboard,2026-12-04T23:52:52Z,0.1.0,0,1e673f846c63,3ddd388c344f
 22,fix-version-share-outbox-glob,"Make the share-and-adopt test pick the variant, not the credit draft",other,Timmy Gack,Claude,variants,2026-12-04T23:56:46Z,0.1.1,0,7ae8647213c2,1e673f846c63
+23,fix-fold-commits-every-manifest,"Repair main after the site merge: fold every manifest, untrack generated output",other,Timmy Gack,Claude,parallel-ledger-and-anchors|commons-site,2026-12-07T20:15:23Z,0.1.1,0,30c6f0044440,7ae8647213c2

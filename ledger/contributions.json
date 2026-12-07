@@ -4,7 +4,7 @@
   "hash_alg": "sha256",
   "canonical": "JSON object excluding entry_hash; sort_keys=true; separators=(',', ':'); UTF-8",
   "genesis_prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-  "tip_hash": "7ae8647213c2bf5ae9e92e506f8d5b1599e3b0b37708af32b1c5b5a4263acff7",
+  "tip_hash": "30c6f0044440c22fc064f2383b9fb65b4cb04dfb738c73a65bab56353bd94ce6",
   "entries": [
     {
       "id": "whitepaper-v1.0",
@@ -475,6 +475,28 @@
       "notes": "version_share writes two files into outbox: <id>.json (the variant) and <id>.ledger.json (a draft credit entry). mcp/test_versions.py globbed warm-sign-off-*.json, which matches both, and took whichever the filesystem listed first. Where that was the credit draft the test adopted a file with no format, name, wish, author, base or kind, and version_adopt rightly refused it. The tools were never wrong; the test was order-dependent. It now matches the variant alone. Verified failing on a clean main and passing after, on Python 3.12 and 3.14.",
       "prev_hash": "1e673f846c63f01bc3efeadb347b2c02c05502b72fd20206c1d19d289c765252",
       "entry_hash": "7ae8647213c2bf5ae9e92e506f8d5b1599e3b0b37708af32b1c5b5a4263acff7"
+    },
+    {
+      "id": "fix-fold-commits-every-manifest",
+      "title": "Repair main after the site merge: fold every manifest, untrack generated output",
+      "type": "other",
+      "creator": "Timmy Gack",
+      "ai_assist": "Claude (Anthropic, Opus 5): found it when main went red after the site merged, diagnosed and fixed it, in the maintainer's session",
+      "parents": [
+        "parallel-ledger-and-anchors",
+        "commons-site"
+      ],
+      "parent_hashes": [
+        "32a7d5232e43ef0c8b897402e57f1951fac108a3d90412177a370d399f7289d8",
+        "1e673f846c63f01bc3efeadb347b2c02c05502b72fd20206c1d19d289c765252"
+      ],
+      "created": "2026-12-07T20:15:23Z",
+      "version": "0.1.1",
+      "commit": "",
+      "uses": 0,
+      "notes": "Two faults, both surfaced by merging the site. (1) fold_pending.py writes the new entry_hash into each project's manifest, but the workflow staged a fixed path list — ledger, registry, commons.json, catalog.*, llms.txt, cells, dashboard. A project living anywhere else had its manifest updated on disk and then discarded, so commons.json carried an entry_hash the manifest lacked and ledger/verify.py failed on main. commons-site was the first such project. The step now stages every tracked file the fold touched, so no future project needs adding to a list. (2) The generated site output, site/public/, was committed in 102bd11: that branch was cut from main before .gitignore carried the rule, so git add -A swept in 40 built files. They are untracked here and the existing ignore rule keeps them out. The site is built and deployed by the Pages workflow; it is not kept in the repo.",
+      "prev_hash": "7ae8647213c2bf5ae9e92e506f8d5b1599e3b0b37708af32b1c5b5a4263acff7",
+      "entry_hash": "30c6f0044440c22fc064f2383b9fb65b4cb04dfb738c73a65bab56353bd94ce6"
     }
   ]
 }

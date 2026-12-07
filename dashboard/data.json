@@ -2,7 +2,7 @@
  "integrity": [
   {
    "check": "Ledger hash chain",
-   "detail": "22 entries; tip 7ae8647213c2",
+   "detail": "23 entries; tip 30c6f0044440",
    "result": "verified"
   },
   {
@@ -393,6 +393,20 @@
    "type": "other",
    "uses": 0,
    "version": "0.1.1"
+  },
+  {
+   "agent": "Claude",
+   "created": "2026-12-07T20:15:23Z",
+   "creator": "Timmy Gack",
+   "hash": "30c6f0044440",
+   "id": "fix-fold-commits-every-manifest",
+   "parents": "parallel-ledger-and-anchors|commons-site",
+   "prev": "7ae8647213c2",
+   "seq": 23,
+   "title": "Repair main after the site merge: fold every manifest, untrack generated output",
+   "type": "other",
+   "uses": 0,
+   "version": "0.1.1"
   }
  ],
  "projects": [
@@ -619,10 +633,10 @@
  ],
  "summary": [
   {
-   "entries": 22,
+   "entries": 23,
    "jobs_built": 6,
    "jobs_total": 12,
-   "ledger_tip": "7ae8647213c2",
+   "ledger_tip": "30c6f0044440",
    "projects": 20,
    "shared_versions": 1,
    "tools": 28,
